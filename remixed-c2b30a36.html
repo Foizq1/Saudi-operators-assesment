@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Saudi Operators | تقييم الملاءمة والمسار</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --v:#480F7C;--v1:#6B1FB5;--v2:#2D0950;--v3:#8B3DC8;
+  --o:#F45A16;--a:#F2981A;
+  --G:#1A7A38;--Gbg:rgba(26,122,56,.10);--Gbdr:rgba(26,122,56,.30);
+  --Y:#9A6200;--Ybg:rgba(154,98,0,.10);--Ybdr:rgba(154,98,0,.30);
+  --R:#B32020;--Rbg:rgba(179,32,32,.08);--Rbdr:rgba(179,32,32,.28);
+  --bg0:#fff;--bg1:#F8F7FA;--bgc:#fff;--bgi:#F4F2F8;
+  --t0:#0F0A1E;--t1:#4A4160;--t2:#8B82A7;
+  --b0:rgba(72,15,124,.08);--b1:rgba(72,15,124,.18);
+  --s0:0 2px 8px rgba(72,15,124,.06);--s1:0 8px 28px rgba(72,15,124,.10);--s2:0 20px 56px rgba(72,15,124,.13);
+  --r0:6px;--r1:12px;--r2:20px;--r3:28px;--rF:9999px;
+  --fA:'IBM Plex Sans Arabic',sans-serif;--fM:'IBM Plex Mono',monospace;
+  --tr:all .2s cubic-bezier(.4,0,.2,1);
+  --gV:linear-gradient(135deg,#480F7C,#6B1FB5 60%,#8B3DC8);
+  --gO:linear-gradient(135deg,#F45A16,#F2981A);
+  --gH:linear-gradient(160deg,#2D0950 0%,#480F7C 45%,#6B1FB5 75%,#8B3DC8 100%);
+}
+[data-theme="dark"]{
+  --bg0:#090514;--bg1:#110C20;--bgc:#160F28;--bgi:#1E1540;
+  --t0:#EDE8F8;--t1:#C0B4DC;--t2:#7A6E9A;
+  --b0:rgba(140,100,200,.12);--b1:rgba(140,100,200,.24);
+  --s1:0 8px 28px rgba(0,0,0,.38);--s2:0 20px 56px rgba(0,0,0,.48);
+  --gH:linear-gradient(160deg,#040210,#0A0620 45%,#140A30 75%,#1C0840);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fA);background:var(--bg0);color:var(--t0);line-height:1.75;min-height:100vh;overflow-x:hidden;transition:background .3s,color .3s;}
+button{cursor:pointer;font-family:inherit;border:none;background:none;}
+a{text-decoration:none;color:inherit;}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* TOPBAR */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:300;height:54px;
+  background:rgba(255,255,255,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--b0);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;}
+[data-theme="dark"] #topbar{background:rgba(9,5,20,.93);}
+.tb-brand{display:flex;align-items:center;gap:9px;}
+.tb-logo{width:30px;height:30px;border-radius:var(--r0);background:var(--gV);display:flex;align-items:center;justify-content:center;font-family:var(--fM);font-size:11px;font-weight:700;color:#fff;}
+.tb-name{font-size:12px;font-weight:700;color:var(--t0);line-height:1.2;}
+.tb-sub{font-size:10px;color:var(--t2);}
+.tb-ctrl{display:flex;gap:5px;}
+.cbtn{width:30px;height:30px;border-radius:var(--r0);border:1px solid var(--b0);background:var(--bgc);color:var(--t1);font-size:11px;font-family:var(--fM);font-weight:600;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+.cbtn:hover{background:var(--v);color:#fff;border-color:var(--v);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:var(--r1);font-family:var(--fA);font-weight:600;transition:var(--tr);white-space:nowrap;border:none;cursor:pointer;}
+.bp{background:var(--gO);color:#fff;padding:12px 24px;font-size:14px;box-shadow:0 4px 14px rgba(244,90,22,.32);}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(244,90,22,.42);}
+.bv{background:var(--gV);color:#fff;padding:12px 24px;font-size:14px;box-shadow:0 4px 14px rgba(72,15,124,.26);}
+.bv:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(72,15,124,.36);}
+.bg{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#fff;padding:12px 18px;font-size:13px;}
+.bg:hover{background:rgba(255,255,255,.16);}
+.bo{background:var(--bgc);border:1.5px solid var(--b1);color:var(--t0);padding:10px 18px;font-size:13px;}
+.bo:hover{background:var(--v);color:#fff;border-color:var(--v);}
+.blg{padding:14px 32px;font-size:15px;border-radius:var(--r2);}
+.bsm{padding:7px 13px;font-size:12px;}
+.bfull{width:100%;}
+.btn:disabled{opacity:.36;cursor:not-allowed;transform:none!important;}
+
+/* LAYOUT */
+.sw{padding-top:54px;min-height:100vh;background:var(--bg0);}
+.si{max-width:700px;margin:0 auto;padding:36px 18px;}
+.siw{max-width:960px;margin:0 auto;padding:36px 18px;}
+.ph{margin-bottom:28px;}
+.ph-eye{font-size:10px;font-weight:700;font-family:var(--fM);letter-spacing:1.6px;text-transform:uppercase;color:var(--o);margin-bottom:8px;}
+.ph-title{font-size:clamp(20px,3vw,30px);font-weight:700;color:var(--t0);line-height:1.28;margin-bottom:8px;}
+.ph-desc{font-size:13px;color:var(--t1);line-height:1.85;max-width:560px;}
+.card{background:var(--bgc);border:1px solid var(--b0);border-radius:var(--r2);padding:22px;}
+.astrip{display:flex;align-items:flex-start;gap:9px;background:rgba(242,152,26,.07);border:1px solid rgba(242,152,26,.2);border-radius:var(--r1);padding:12px 15px;border-right:3px solid var(--a);}
+[lang="en"] .astrip{border-right:1px solid rgba(242,152,26,.2);border-left:3px solid var(--a);}
+.astrip-txt{font-size:12px;color:var(--t0);line-height:1.75;}
+
+/* HERO */
+#s-land{background:var(--gH);overflow:hidden;position:relative;}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(200,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(200,160,255,.05) 1px,transparent 1px);background-size:50px 50px;animation:gd 22s linear infinite;}
+@keyframes gd{to{transform:translate(50px,50px);}}
+.hglw{position:absolute;border-radius:50%;pointer-events:none;}
+.hwrap{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:108px 20px 64px;}
+.hbadge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:var(--rF);padding:5px 13px;font-size:11px;color:rgba(255,255,255,.8);font-weight:500;margin-bottom:22px;}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--a);animation:bd 2s infinite;}
+@keyframes bd{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.7);}}
+.htitle{font-size:clamp(26px,4.6vw,50px);font-weight:700;color:#fff;line-height:1.22;margin-bottom:12px;}
+.htitle span{background:var(--gO);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hsub{font-size:clamp(13px,1.85vw,17px);color:rgba(255,255,255,.63);max-width:540px;margin-bottom:30px;line-height:1.85;}
+.hacts{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px;}
+.pstrip{display:flex;align-items:flex-start;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r1);padding:12px 15px;border-right:3px solid var(--a);}
+[lang="en"] .pstrip{border-right:1px solid rgba(255,255,255,.1);border-left:3px solid var(--a);}
+.ptxt{font-size:12px;color:rgba(255,255,255,.66);line-height:1.7;}
+.ptxt strong{color:var(--a);}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:42px;padding-top:30px;border-top:1px solid rgba(255,255,255,.08);}
+.hs{text-align:center;}
+.hsn{font-size:24px;font-weight:700;color:#fff;line-height:1;}
+.hsn span{color:var(--a);}
+.hsl{font-size:10px;color:rgba(255,255,255,.44);margin-top:3px;}
+
+/* HOW */
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+.how-item{background:var(--bg1);border:1px solid var(--b0);border-radius:var(--r1);padding:17px;display:flex;gap:11px;align-items:flex-start;}
+.how-ico{width:36px;height:36px;border-radius:var(--r0);background:var(--gV);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.how-h{font-size:12px;font-weight:700;color:var(--t0);margin-bottom:3px;}
+.how-p{font-size:11px;color:var(--t1);line-height:1.7;}
+
+/* PLEDGE SCREEN */
+#s-pledge{background:var(--gH);overflow:hidden;position:relative;}
+.pledge-wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:100px 20px 60px;}
+.pledge-icon{font-size:52px;text-align:center;margin-bottom:20px;animation:pledgeFloat 3s ease-in-out infinite;}
+@keyframes pledgeFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.pledge-title{font-size:clamp(22px,3.5vw,34px);font-weight:700;color:#fff;text-align:center;line-height:1.3;margin-bottom:22px;}
+.pledge-body{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r2);padding:26px 24px;margin-bottom:26px;backdrop-filter:blur(8px);}
+.pledge-text{font-size:14px;color:rgba(255,255,255,.92);line-height:2.1;text-align:right;}
+[lang="en"] .pledge-text{text-align:left;}
+.pledge-text .pledge-verse{display:block;font-size:16px;font-weight:700;color:var(--a);margin-bottom:14px;text-align:center;}
+.pledge-text .pledge-item{display:flex;align-items:flex-start;gap:9px;margin-bottom:10px;font-size:13px;color:rgba(255,255,255,.85);}
+.pledge-text .pledge-item .pi-num{color:var(--a);font-weight:700;font-family:var(--fM);font-size:13px;flex-shrink:0;margin-top:2px;}
+.pledge-note{font-size:11px;color:rgba(255,255,255,.48);text-align:center;margin-bottom:24px;line-height:1.7;}
+.pledge-actions{display:flex;flex-direction:column;gap:10px;align-items:center;}
+.pledge-confirm-btn{
+  background:var(--gO);color:#fff;padding:14px 36px;border-radius:var(--r2);
+  font-family:var(--fA);font-size:15px;font-weight:700;border:none;cursor:pointer;
+  box-shadow:0 4px 18px rgba(244,90,22,.38);transition:var(--tr);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.pledge-confirm-btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(244,90,22,.48);}
+.pledge-back-btn{font-size:12px;color:rgba(255,255,255,.5);background:none;border:none;cursor:pointer;transition:var(--tr);}
+.pledge-back-btn:hover{color:rgba(255,255,255,.8);}
+
+/* FORM */
+.fgrid{display:flex;flex-direction:column;gap:14px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.fgrp{display:flex;flex-direction:column;gap:5px;}
+.flbl{font-size:12px;font-weight:700;color:var(--t0);}
+.flbl em{color:var(--o);font-style:normal;}
+.fin,.fsel{width:100%;padding:10px 12px;background:var(--bgi);border:1.5px solid var(--b0);border-radius:var(--r1);font-size:13px;color:var(--t0);font-family:var(--fA);transition:var(--tr);appearance:none;}
+.fin:focus,.fsel:focus{outline:none;border-color:var(--v);background:var(--bgc);box-shadow:0 0 0 3px rgba(72,15,124,.08);}
+.fin::placeholder{color:var(--t2);}
+.fin.err,.fsel.err{border-color:var(--R)!important;}
+.fsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B82A7' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 10px center;padding-left:30px;}
+[lang="en"] .fsel{background-position:right 10px center;padding-left:12px;padding-right:30px;}
+
+/* ASSESSMENT */
+#ahdr{position:sticky;top:54px;z-index:100;background:var(--bgc);border-bottom:1px solid var(--b0);padding:10px 18px;}
+.ameta{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.asec{font-size:10px;font-weight:700;font-family:var(--fM);letter-spacing:.5px;color:var(--v);}
+.actr{font-size:10px;color:var(--t2);font-family:var(--fM);}
+.pbar{height:3px;background:var(--b0);border-radius:var(--rF);overflow:hidden;}
+.pbar-f{height:100%;background:var(--gO);border-radius:var(--rF);transition:width .5s cubic-bezier(.4,0,.2,1);}
+.qa{padding:22px 18px;max-width:660px;margin:0 auto;}
+.qcard{background:var(--bgc);border:1px solid var(--b0);border-radius:var(--r3);padding:26px;margin-bottom:14px;box-shadow:var(--s1);animation:qin .24s ease;}
+@keyframes qin{from{opacity:0;transform:translateX(-7px);}to{opacity:1;transform:translateX(0);}}
+.qnum{font-size:10px;font-family:var(--fM);color:var(--t2);letter-spacing:1px;text-transform:uppercase;margin-bottom:13px;display:flex;align-items:center;gap:6px;}
+.qnum::before{content:'';width:16px;height:2px;background:var(--o);border-radius:2px;display:inline-block;}
+.qtxt{font-size:clamp(14px,2vw,17px);font-weight:600;color:var(--t0);line-height:1.55;margin-bottom:10px;}
+.qdesc{font-size:11px;color:var(--t2);line-height:1.75;padding:9px 12px;background:var(--bg1);border-radius:var(--r0);border-right:2px solid var(--a);margin-bottom:18px;}
+[lang="en"] .qdesc{border-right:none;border-left:2px solid var(--a);}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--bg1);border:1.5px solid var(--b0);border-radius:var(--r1);cursor:pointer;transition:var(--tr);user-select:none;}
+.opt:hover{border-color:var(--v);background:var(--bgi);transform:translateX(-3px);}
+[lang="en"] .opt:hover{transform:translateX(3px);}
+.opt.sel{border-color:var(--v);background:rgba(72,15,124,.06);box-shadow:0 0 0 3px rgba(72,15,124,.07);}
+.odot{width:16px;height:16px;border-radius:50%;border:2px solid var(--b1);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--tr);}
+.opt.sel .odot{border-color:var(--v);background:var(--v);}
+.opt.sel .odot::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff;}
+.otxt{font-size:12px;color:var(--t0);line-height:1.5;flex:1;}
+.opts-fc{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ofc{display:flex;flex-direction:column;gap:6px;padding:13px;background:var(--bg1);border:1.5px solid var(--b0);border-radius:var(--r1);cursor:pointer;transition:var(--tr);text-align:right;}
+[lang="en"] .ofc{text-align:left;}
+.ofc:hover{border-color:var(--v);background:var(--bgi);}
+.ofc.sel{border-color:var(--v);background:rgba(72,15,124,.06);box-shadow:0 0 0 3px rgba(72,15,124,.07);}
+.ofc-l{font-size:9px;font-weight:800;color:var(--o);font-family:var(--fM);letter-spacing:1px;}
+.ofc-t{font-size:12px;color:var(--t0);line-height:1.5;}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px;}
+
+/* LOADING — only s-load screen */
+#s-load{background:var(--gH);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:40px 20px;min-height:100vh;}
+.lorb{width:64px;height:64px;border-radius:50%;background:var(--gO);margin:0 auto 22px;position:relative;animation:orbp 2s ease-in-out infinite;}
+@keyframes orbp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(244,90,22,.38);}50%{transform:scale(1.06);box-shadow:0 0 0 13px rgba(244,90,22,0);}}
+.lorb::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(255,255,255,.12);animation:spin 3s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ltitle{font-size:18px;font-weight:700;color:#fff;margin-bottom:20px;}
+.lsteps{display:flex;flex-direction:column;gap:9px;text-align:right;margin-bottom:24px;}
+[lang="en"] .lsteps{text-align:left;}
+.lstep{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.38);opacity:0;transition:all .38s ease;}
+.lstep.vis{opacity:1;}
+.lstep.done{color:rgba(255,255,255,.84);}
+.ldot{width:5px;height:5px;border-radius:50%;background:var(--a);flex-shrink:0;opacity:.22;}
+.lstep.done .ldot{opacity:1;box-shadow:0 0 5px var(--a);}
+#scta{display:none;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,.11);border:1.5px solid rgba(255,255,255,.22);border-radius:var(--r2);padding:20px 26px;max-width:320px;}
+#scta.show{display:flex;animation:ctain .45s ease forwards;}
+@keyframes ctain{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+.cta-txt{font-size:14px;font-weight:700;color:#fff;text-align:center;}
+.cta-arr{font-size:26px;animation:arrb .85s ease-in-out infinite;}
+@keyframes arrb{0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}}
+.cta-btn{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);color:#fff;padding:9px 20px;border-radius:var(--rF);font-family:var(--fA);font-weight:700;font-size:13px;cursor:pointer;transition:var(--tr);}
+.cta-btn:hover{background:rgba(255,255,255,.26);}
+
+/* RESULT HERO */
+.rhero{background:var(--gH);padding:70px 18px 48px;text-align:center;position:relative;overflow:hidden;}
+.rhero .hgrid{opacity:.36;}
+.ri{position:relative;z-index:1;max-width:620px;margin:0 auto;}
+.spill{display:inline-flex;align-items:center;gap:8px;padding:8px 17px;border-radius:var(--rF);font-size:13px;font-weight:800;letter-spacing:.3px;margin-bottom:16px;border:2px solid;}
+.spill.G{background:var(--Gbg);border-color:var(--Gbdr);color:var(--G);}
+.spill.Y{background:var(--Ybg);border-color:var(--Ybdr);color:var(--Y);}
+.spill.R{background:var(--Rbg);border-color:var(--Rbdr);color:var(--R);}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sdot.G{background:var(--G);box-shadow:0 0 6px var(--G);}
+.sdot.Y{background:var(--Y);box-shadow:0 0 6px var(--Y);}
+.sdot.R{background:var(--R);box-shadow:0 0 6px var(--R);}
+.rpath{font-size:clamp(18px,3.4vw,32px);font-weight:700;color:#fff;line-height:1.22;margin-bottom:5px;}
+.ralt-l{font-size:11px;color:rgba(255,255,255,.42);margin-bottom:2px;}
+.ralt{font-size:14px;color:rgba(255,255,255,.68);font-weight:500;}
+.rblocked{font-size:14px;color:rgba(255,255,255,.5);font-style:italic;line-height:1.65;margin-bottom:16px;}
+.rcode{display:inline-block;font-family:var(--fM);font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r0);padding:4px 11px;margin:10px 0 14px;}
+.rnudge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--r1);padding:12px 17px;display:inline-flex;align-items:center;gap:8px;}
+.rntxt{font-size:13px;font-weight:700;color:rgba(255,255,255,.88);}
+.rnarr{font-size:20px;animation:arrb .85s ease-in-out infinite;}
+
+/* SUMMARY CARD */
+.scard{background:var(--bgc);border:1px solid var(--b0);border-radius:var(--r3);overflow:hidden;box-shadow:var(--s2);margin:26px 0;}
+.scard-hd{background:var(--gV);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;}
+.scard-hd-t{font-size:13px;font-weight:700;color:#fff;}
+.scard-hd-o{font-size:10px;color:rgba(255,255,255,.54);margin-top:2px;}
+.scard-logo{background:rgba(255,255,255,.11);border-radius:var(--r0);padding:5px 10px;font-size:11px;font-weight:700;color:#fff;font-family:var(--fM);}
+.scard-bd{padding:20px;}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.sib{background:var(--bg1);border-radius:var(--r1);padding:10px 13px;border:1.5px solid transparent;}
+.sib.G{background:var(--Gbg);border-color:var(--Gbdr);}
+.sib.Y{background:var(--Ybg);border-color:var(--Ybdr);}
+.sib.R{background:var(--Rbg);border-color:var(--Rbdr);}
+.sil{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--t2);font-family:var(--fM);margin-bottom:4px;}
+.siv{font-size:13px;font-weight:700;color:var(--t0);line-height:1.3;}
+.siv-v{color:var(--v);}.siv-o{color:var(--o);}
+.siv-G{color:var(--G);}.siv-Y{color:var(--Y);}.siv-R{color:var(--R);}
+.cbar{height:3px;background:var(--b0);border-radius:var(--rF);overflow:hidden;margin-top:5px;}
+.cbar-f{height:100%;border-radius:var(--rF);background:var(--gO);}
+.ssec{margin-bottom:12px;}
+.ssec-h{font-size:11px;font-weight:700;color:var(--t1);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.ssec-h::before{content:'';width:10px;height:2px;background:var(--o);flex-shrink:0;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:var(--rF);font-size:10px;font-weight:600;}
+.tag-s{background:rgba(26,122,56,.1);border:1px solid rgba(26,122,56,.2);color:#1A6A30;}
+.tag-d{background:rgba(244,90,22,.1);border:1px solid rgba(244,90,22,.2);color:var(--o);}
+[data-theme="dark"] .tag-s{color:#6BCF6B;}
+
+/* REPORT */
+.rsec{margin-bottom:26px;}
+.rsec-hd{display:flex;align-items:center;gap:8px;margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid var(--b0);}
+.rsec-ico{width:33px;height:33px;border-radius:var(--r0);background:var(--gV);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.rsec-h{font-size:14px;font-weight:700;color:var(--t0);}
+.rp{font-size:13px;color:var(--t1);line-height:1.9;margin-bottom:10px;}
+.spectrum{display:flex;flex-direction:column;gap:7px;margin:10px 0;}
+.srow{display:flex;align-items:center;gap:8px;}
+.slbl{font-size:11px;color:var(--t1);width:180px;flex-shrink:0;text-align:right;}
+[lang="en"] .slbl{text-align:left;}
+.strk{flex:1;height:5px;background:var(--b0);border-radius:var(--rF);overflow:hidden;}
+.sfl{height:100%;border-radius:var(--rF);background:var(--gV);transition:width 1.5s cubic-bezier(.4,0,.2,1);}
+.sfl.pri{background:var(--gO);}
+.spct{font-size:10px;font-family:var(--fM);color:var(--t2);width:30px;flex-shrink:0;}
+.rb{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:var(--r1);font-size:12px;font-weight:700;margin-bottom:9px;}
+.rb-a{background:var(--Gbg);border:1px solid var(--Gbdr);color:var(--G);}
+.rb-b{background:rgba(72,15,124,.08);border:1px solid rgba(72,15,124,.2);color:var(--v);}
+.rb-c{background:rgba(244,90,22,.08);border:1px solid rgba(244,90,22,.2);color:var(--o);}
+.rb-d{background:var(--Ybg);border:1px solid var(--Ybdr);color:var(--Y);}
+.rb-e{background:var(--Rbg);border:1px solid var(--Rbdr);color:var(--R);}
+/* Admin codes */
+.acblock{background:var(--bg1);border:1px solid var(--b0);border-radius:var(--r1);padding:12px 16px;margin-top:16px;}
+.act{font-size:9px;font-weight:700;font-family:var(--fM);letter-spacing:2px;text-transform:uppercase;color:var(--t2);margin-bottom:8px;}
+.accodes{display:flex;flex-wrap:wrap;gap:5px;}
+.acode{font-family:var(--fM);font-size:10px;font-weight:600;padding:2px 8px;border-radius:var(--r0);background:var(--bgc);border:1px solid var(--b0);color:var(--t1);}
+/* Result actions */
+.racts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0;}
+.ract{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 10px;background:var(--bgc);border:1.5px solid var(--b0);border-radius:var(--r1);cursor:pointer;transition:var(--tr);text-decoration:none;}
+.ract:hover{border-color:var(--v);background:rgba(72,15,124,.04);transform:translateY(-2px);box-shadow:var(--s1);}
+.ract-ico{font-size:18px;}
+.ract-l{font-size:11px;font-weight:700;color:var(--t0);}
+.ract-d{font-size:10px;color:var(--t2);text-align:center;}
+/* Divider */
+.bi-div{display:flex;align-items:center;gap:10px;margin:26px 0;}
+.bi-line{flex:1;height:1px;background:var(--b0);}
+.bi-lbl{font-size:9px;font-weight:700;font-family:var(--fM);color:var(--t2);letter-spacing:1px;white-space:nowrap;}
+/* Contact */
+.cwrap{background:var(--bg1);border-top:1px solid var(--b0);padding:26px 18px;}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:540px;margin:13px auto 0;}
+.citem{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px;background:var(--bgc);border:1px solid var(--b0);border-radius:var(--r1);text-decoration:none;transition:var(--tr);}
+.citem:hover{border-color:var(--v);box-shadow:var(--s1);}
+.cico{width:32px;height:32px;border-radius:var(--r0);background:var(--gV);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.cl{font-size:10px;font-weight:700;color:var(--t1);text-align:center;}
+.cv{font-size:9px;color:var(--v);font-family:var(--fM);text-align:center;}
+footer{background:var(--bgc);border-top:1px solid var(--b0);padding:14px;text-align:center;}
+.ft{font-size:10px;color:var(--t2);line-height:1.8;}
+
+/* LANGUAGE HELPERS */
+.ar{}.en{display:none;}
+[lang="en"] .ar{display:none;}
+[lang="en"] .en{display:block;}
+[lang="en"] .en-i{display:inline!important;}.en-i{display:none;}
+[lang="en"] .ar-i{display:none;}
+.mt8{margin-top:8px;}.mt16{margin-top:16px;}.mt22{margin-top:22px;}.mt26{margin-top:26px;}
+.mb8{margin-bottom:8px;}.mb16{margin-bottom:16px;}.mb22{margin-bottom:22px;}
+.tc{text-align:center;}
+@media(max-width:640px){
+  .how-grid,.fg2,.sgrid,.opts-fc{grid-template-columns:1fr;}
+  .racts,.cgrid{grid-template-columns:1fr 1fr;}
+  .slbl{width:110px;font-size:10px;}
+  .qcard{padding:18px 12px;}
+  .pledge-wrap{padding:80px 16px 50px;}
+}
+@media(max-width:400px){
+  .racts,.cgrid{grid-template-columns:1fr;}
+  .hstats{grid-template-columns:1fr;}
+  .scard-hd{flex-direction:column;gap:7px;align-items:flex-start;}
+}
+@media print{#topbar,.hgrid,.racts{display:none!important;}.sw{padding-top:0;}body{background:#fff;}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="tb-brand">
+    <div class="tb-logo">SO</div>
+    <div>
+      <div class="tb-name">Saudi Operators</div>
+      <div class="tb-sub ar">تقييم الملاءمة والمسار</div>
+      <div class="tb-sub en">Fit & Path Assessment</div>
+    </div>
+  </div>
+  <div class="tb-ctrl">
+    <button class="cbtn" onclick="A.langT()"><span id="ll">EN</span></button>
+    <button class="cbtn" onclick="A.themeT()"><span id="ti">🌙</span></button>
+  </div>
+</div>
+
+<!-- S1: LANDING -->
+<div id="s-land" class="screen active">
+  <div class="hgrid"></div>
+  <div class="hglw" style="width:640px;height:640px;background:radial-gradient(circle,rgba(244,90,22,.10) 0%,transparent 68%);top:-240px;right:-200px;"></div>
+  <div class="hglw" style="width:460px;height:460px;background:radial-gradient(circle,rgba(242,152,26,.08) 0%,transparent 68%);bottom:-130px;left:-130px;"></div>
+  <div class="hwrap">
+    <div class="hbadge"><span class="bdot"></span><span class="ar">وتره للتمكين والريادة والابتكار التنموي</span><span class="en">WTRAH — Empowerment, Entrepreneurship & Developmental Innovation</span></div>
+    <h1 class="htitle ar">اكتشف مسارك داخل<br><span>Saudi Operators</span></h1>
+    <h1 class="htitle en">Discover Your Path Inside<br><span>Saudi Operators</span></h1>
+    <p class="hsub ar">نظام تقييم مؤسسي صارم — يقيس توافقك الفعلي، ويحدد المسار الأنسب بموضوعية تامة. بلا تعاطف. بلا تحيز.</p>
+    <p class="hsub en">A rigorous institutional assessment — measures your actual alignment, determines your optimal path with full objectivity. No sympathy. No bias.</p>
+    <div class="hacts">
+      <button class="btn bp blg" onclick="A.go('s-info')"><span class="ar">ابدأ التقييم ←</span><span class="en">Start Assessment →</span></button>
+      <button class="btn bg" onclick="A.go('s-info')"><span class="ar">كيف يعمل؟</span><span class="en">How it works?</span></button>
+    </div>
+    <div class="pstrip"><span style="font-size:14px;flex-shrink:0;">🔒</span><p class="ptxt ar"><strong>الخصوصية التامة:</strong> لا تُحفظ إجاباتك أو نتيجتك. تظهر مباشرةً — نزّلها فورًا.</p><p class="ptxt en"><strong>Full Privacy:</strong> Nothing stored. Results appear instantly — download immediately.</p></div>
+    <div class="hstats">
+      <div class="hs"><div class="hsn">7<span>+</span></div><div class="hsl ar">مسار رسمي</div><div class="hsl en">Official Paths</div></div>
+      <div class="hs"><div class="hsn">50<span>+</span></div><div class="hsl ar">سؤال معمّق</div><div class="hsl en">In-depth Questions</div></div>
+      <div class="hs"><div class="hsn">~15</div><div class="hsl ar">دقيقة تقريبًا</div><div class="hsl en">Minutes approx.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2: HOW -->
+<div id="s-info" class="screen">
+  <div class="sw"><div class="si" style="max-width:740px;">
+    <div class="ph">
+      <div class="ph-eye ar">قبل أن تبدأ</div><div class="ph-eye en">Before You Begin</div>
+      <h2 class="ph-title ar">ما الذي ستفعله هذه الأداة؟</h2><h2 class="ph-title en">What Does This Tool Do?</h2>
+      <p class="ph-desc ar">نظام مؤسسي يقيس واقعك الفعلي، لا ما تتمناه. مخرجاته مطلوبة رسميًا في إجراءات الانضمام.</p>
+      <p class="ph-desc en">An institutional system measuring your actual reality, not your wishes. Results are officially required in joining procedures.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-item"><div class="how-ico">🎯</div><div><div class="how-h ar">ثلاثة قرارات منفصلة</div><div class="how-h en">Three Separate Decisions</div><p class="how-p ar">ملاءمتك لـ SO، المسار الرئيسي من سبعة مسارات رسمية، ومستوى جاهزيتك الإنتاجية الآن.</p><p class="how-p en">Your SO suitability, primary path from 7 official tracks, and current productive readiness.</p></div></div>
+      <div class="how-item"><div class="how-ico">⏱️</div><div><div class="how-h ar">المدة والعدد</div><div class="how-h en">Duration & Count</div><p class="how-p ar">50+ سؤالًا — ~15 دقيقة. الإجابة المتأنية تعطي نتيجة أدق بكثير.</p><p class="how-p en">50+ questions — ~15 min. Careful answers produce far more accurate results.</p></div></div>
+      <div class="how-item"><div class="how-ico">🔍</div><div><div class="how-h ar">كيف تُجيب؟</div><div class="how-h en">How To Answer</div><p class="how-p ar">بناءً على واقعك الحالي فقط. ما تفعله الآن فعلًا — لا ما تتمنى أن تكون عليه.</p><p class="how-p en">Based on current reality only. What you actually do now — not who you wish to be.</p></div></div>
+      <div class="how-item"><div class="how-ico">⚖️</div><div><div class="how-h ar">معيار الاعتماد</div><div class="how-h en">Qualification Standard</div><p class="how-p ar">التوصية تُصدَر فقط لمن أثبت القدرة على الإنتاج والعطاء الفعلي — لا مجرد الرغبة.</p><p class="how-p en">Recommendation issued only to those who demonstrate actual productive capability — not just desire.</p></div></div>
+      <div class="how-item"><div class="how-ico">🔒</div><div><div class="how-h ar">الخصوصية التامة</div><div class="how-h en">Full Privacy</div><p class="how-p ar">لا تُخزَّن أي بيانات. النتيجة تظهر فورًا — احتفظ بها مباشرةً.</p><p class="how-p en">No data stored. Results appear immediately — save them right away.</p></div></div>
+      <div class="how-item"><div class="how-ico">📋</div><div><div class="how-h ar">المستند الرسمي</div><div class="how-h en">Official Document</div><p class="how-p ar">تقرير تفصيلي ثنائي اللغة قابل للتنزيل — مطلوب في إجراءات الانضمام الرسمية لـ SO.</p><p class="how-p en">Bilingual detailed downloadable report — required in SO's official joining procedures.</p></div></div>
+    </div>
+    <div class="astrip" style="margin-top:14px;"><span style="font-size:14px;flex-shrink:0;margin-top:2px;">⚠️</span><p class="astrip-txt ar"><strong>تحذير:</strong> النظام يرصد الإجابات المتسرعة والمتناقضة والمضخّمة. الإجابة الصادقة هي الوحيدة التي تخدمك. درجات الاتساق والصدق محسوبة داخل النتيجة النهائية.</p><p class="astrip-txt en"><strong>Warning:</strong> The system detects rushed, contradictory and inflated responses. Only the honest answer serves you. Consistency and honesty scores are embedded in the final result.</p></div>
+    <button class="btn bv blg bfull mt16" onclick="A.go('s-pledge')"><span class="ar">فهمت — التالي ←</span><span class="en">Understood — Next →</span></button>
+  </div></div>
+</div>
+
+<!-- S2.5: PLEDGE — التعهد -->
+<div id="s-pledge" class="screen">
+  <div class="hgrid" style="opacity:.3;"></div>
+  <div class="hglw" style="width:500px;height:500px;background:radial-gradient(circle,rgba(242,152,26,.10) 0%,transparent 68%);top:-150px;right:-150px;"></div>
+  <div class="pledge-wrap">
+    <div class="pledge-icon ar">🤲</div>
+    <div class="pledge-icon en" style="display:none;">🤲</div>
+    <h2 class="pledge-title ar">تعهد الصدق والأمانة</h2>
+    <h2 class="pledge-title en">Pledge of Honesty & Integrity</h2>
+    <div class="pledge-body">
+      <!-- ARABIC PLEDGE -->
+      <div class="pledge-text ar">
+        <span class="pledge-verse">بسم الله الرحمن الرحيم</span>
+        <div class="pledge-item"><span class="pi-num">١</span><span>أتعهد أمام الله أن أجيب على هذا التقييم بصدق تام — بناءً على واقعي الحالي الفعلي وتجاربي السابقة الحقيقية، لا بناءً على ما أتمناه أو أسعى إليه مستقبلًا.</span></div>
+        <div class="pledge-item"><span class="pi-num">٢</span><span>أدرك أن الإجابة الصادقة — حتى لو كانت "لا" أو "لا أستطيع" — هي الإجابة التي تخدمني فعلًا وتعطيني نتيجة تنفعني.</span></div>
+        <div class="pledge-item"><span class="pi-num">٣</span><span>أفهم أن Saudi Operators مجتمع للإنتاج والعطاء الفعلي، وأن جودة تجربتي فيه — إن انضممت — مرتبطة مباشرةً بصدق إجاباتي هنا.</span></div>
+        <div class="pledge-item"><span class="pi-num">٤</span><span>أقرّ بأن المجتمع غير مسؤول عن جودة تجربتي إذا ثبت لاحقًا أن نتيجة هذا التقييم بُنيت على إجابات لا تعكس واقعي الحقيقي.</span></div>
+        <div class="pledge-item"><span class="pi-num">٥</span><span>أتعهد بالاستعانة بالله، والهدوء، والتأمل في كل سؤال — دون تسرع أو محاولة لإرضاء أي توقع.</span></div>
+      </div>
+      <!-- ENGLISH PLEDGE -->
+      <div class="pledge-text en" style="text-align:left;">
+        <span class="pledge-verse" style="font-size:14px;">In the Name of God, the Most Gracious, the Most Merciful</span>
+        <div class="pledge-item"><span class="pi-num">1</span><span>I pledge before God to answer this assessment with full honesty — based on my actual current reality and genuine past experiences, not on what I wish or aspire to become.</span></div>
+        <div class="pledge-item"><span class="pi-num">2</span><span>I understand that an honest answer — even if it is "no" or "I cannot" — is the one that genuinely serves me and produces a truly useful result.</span></div>
+        <div class="pledge-item"><span class="pi-num">3</span><span>I acknowledge that Saudi Operators is a community built on real production and contribution, and that the quality of my experience there — should I join — is directly linked to the honesty of my answers here.</span></div>
+        <div class="pledge-item"><span class="pi-num">4</span><span>I accept that the community bears no responsibility for the quality of my experience if it is later found that this assessment result was built on answers that do not reflect my true reality.</span></div>
+        <div class="pledge-item"><span class="pi-num">5</span><span>I pledge to seek God's guidance, approach each question with calm and reflection — without rushing or attempting to satisfy any expectation.</span></div>
+      </div>
+    </div>
+    <p class="pledge-note ar">هذا التعهد ليس إجراءً شكليًا — هو لحظة صدق مع النفس أمام الله، تحمي تجربتك وتجعل هذا التقييم ذا قيمة حقيقية لك.</p>
+    <p class="pledge-note en">This pledge is not a formality — it is a moment of sincere self-honesty before God, protecting your experience and making this assessment genuinely valuable for you.</p>
+    <div class="pledge-actions">
+      <button class="pledge-confirm-btn" onclick="A.go('s-profile')">
+        <span class="ar">✓ أتعهد بالصدق — أبدأ التقييم</span>
+        <span class="en">✓ I Pledge Honestly — Begin Assessment</span>
+      </button>
+      <button class="pledge-back-btn" onclick="A.go('s-info')">
+        <span class="ar">← العودة للمراجعة</span>
+        <span class="en">← Return to Review</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- S3: PROFILE -->
+<div id="s-profile" class="screen">
+  <div class="sw"><div class="si" style="max-width:600px;">
+    <div class="ph">
+      <div class="ph-eye ar">القسم 1 من 9 — البيانات الأساسية</div><div class="ph-eye en">Section 1 of 9 — Basic Profile</div>
+      <h2 class="ph-title ar">بياناتك الأساسية</h2><h2 class="ph-title en">Basic Information</h2>
+    </div>
+    <div class="fgrid">
+      <div class="fg2">
+        <div class="fgrp"><label class="flbl ar" for="pn">الاسم الكامل <em>*</em></label><label class="flbl en" for="pn">Full Name <em>*</em></label><input type="text" id="pn" class="fin" autocomplete="off"></div>
+        <div class="fgrp"><label class="flbl ar" for="pg">الجنس <em>*</em></label><label class="flbl en" for="pg">Gender <em>*</em></label><select id="pg" class="fsel"><option value="" disabled selected></option><option value="m">ذكر / Male</option><option value="f">أنثى / Female</option></select></div>
+      </div>
+      <div class="fg2">
+        <div class="fgrp"><label class="flbl ar" for="pa">الفئة العمرية <em>*</em></label><label class="flbl en" for="pa">Age Group <em>*</em></label><select id="pa" class="fsel"><option value="" disabled selected></option><option value="u18">أقل من 18</option><option value="18-22">18 – 22</option><option value="23-26">23 – 26</option><option value="27-30">27 – 30</option><option value="31-35">31 – 35</option><option value="o35">أكثر من 35</option></select></div>
+        <div class="fgrp"><label class="flbl ar" for="ps">المرحلة الحالية <em>*</em></label><label class="flbl en" for="ps">Current Stage <em>*</em></label><select id="ps" class="fsel"><option value="" disabled selected></option><option value="student">طالب جامعي</option><option value="fresh">حديث تخرج (أقل من سنتين)</option><option value="early">مهني مبكر (2–5 سنوات)</option><option value="mid">مهني متوسط (5–10 سنوات)</option><option value="senior">مهني متقدم (+10)</option><option value="founder">مؤسس / صاحب مشروع</option></select></div>
+      </div>
+      <div class="fgrp"><label class="flbl ar" for="pr">المنطقة الإدارية <em>*</em></label><label class="flbl en" for="pr">Administrative Region <em>*</em></label>
+        <select id="pr" class="fsel">
+          <option value="" disabled selected></option>
+          <optgroup label="── المدن الرئيسية / Core Cities ──">
+            <option value="riyadh">الرياض</option>
+            <option value="dammam">حاضرة الدمام الكبرى (الدمام · الخبر · الظهران)</option>
+            <option value="jubail">الجبيل الصناعية</option>
+            <option value="jeddah">جدة</option>
+          </optgroup>
+          <optgroup label="── مناطق رئيسية أخرى ──">
+            <option value="makkah_r">منطقة مكة (عدا جدة)</option>
+            <option value="medina_r">منطقة المدينة المنورة</option>
+            <option value="eastern_r">المنطقة الشرقية (عدا المدن الرئيسية)</option>
+            <option value="qassim">منطقة القصيم</option><option value="hail">منطقة حائل</option>
+            <option value="tabuk">منطقة تبوك</option><option value="asir">منطقة عسير</option>
+            <option value="jizan">منطقة جازان</option><option value="najran">منطقة نجران</option>
+            <option value="baha">منطقة الباحة</option><option value="jawf">منطقة الجوف</option>
+            <option value="northern">منطقة الحدود الشمالية</option><option value="outside">خارج المملكة</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="fg2">
+        <div class="fgrp"><label class="flbl ar" for="pf">المجال / التخصص <em>*</em></label><label class="flbl en" for="pf">Field <em>*</em></label><select id="pf" class="fsel"><option value="" disabled selected></option><option value="tech">تقنية وهندسة</option><option value="business">أعمال وإدارة</option><option value="creative">إبداع وتصميم</option><option value="social">علوم اجتماعية وإنسانية</option><option value="health">صحة وطب</option><option value="education">تعليم وتدريب</option><option value="media">إعلام وتواصل</option><option value="law">قانون وسياسة</option><option value="other">أخرى</option></select></div>
+        <div class="fgrp"><label class="flbl ar" for="pt">الوقت المتاح شهريًا <em>*</em></label><label class="flbl en" for="pt">Monthly Time <em>*</em></label><select id="pt" class="fsel"><option value="" disabled selected></option><option value="lt5">أقل من 5 ساعات</option><option value="5-10">5 – 10 ساعات</option><option value="10-20">10 – 20 ساعة</option><option value="gt20">أكثر من 20 ساعة</option></select></div>
+      </div>
+      <div class="fg2">
+        <div class="fgrp"><label class="flbl ar" for="pfw">القدرة على الحضور الميداني <em>*</em></label><label class="flbl en" for="pfw">Field Presence <em>*</em></label><select id="pfw" class="fsel"><option value="" disabled selected></option><option value="full">نعم — بحرية تامة</option><option value="limited">محدودة — بترتيب مسبق</option><option value="remote">لا — عن بعد فقط</option></select></div>
+        <div class="fgrp"><label class="flbl ar" for="pc">وضوحك الذاتي الآن <em>*</em></label><label class="flbl en" for="pc">Self-Clarity Level <em>*</em></label><select id="pc" class="fsel"><option value="" disabled selected></option><option value="5">واضح جدًا</option><option value="4">واضح نسبيًا</option><option value="3">وضوح متوسط</option><option value="2">وضوح منخفض</option><option value="1">ضبابي كثيرًا</option></select></div>
+      </div>
+    </div>
+    <button class="btn bv blg bfull mt22" onclick="A.start()"><span class="ar">الانتقال إلى التقييم ←</span><span class="en">Proceed to Assessment →</span></button>
+  </div></div>
+</div>
+
+<!-- S4: ASSESSMENT -->
+<div id="s-assess" class="screen">
+  <div id="ahdr">
+    <div class="ameta"><span class="asec" id="asec">—</span><span class="actr" id="actr">1 / 50</span></div>
+    <div class="pbar"><div class="pbar-f" id="pbar" style="width:0%"></div></div>
+  </div>
+  <div class="qa" id="qa"></div>
+</div>
+
+<!-- S5: PRE-SUBMIT -->
+<div id="s-pre" class="screen">
+  <div class="sw"><div class="si" style="max-width:520px;">
+    <div class="ph">
+      <div class="ph-eye ar">خطوة أخيرة</div><div class="ph-eye en">Final Step</div>
+      <h2 class="ph-title ar">قبل الإرسال</h2><h2 class="ph-title en">Before Submitting</h2>
+    </div>
+    <div class="astrip mb22"><span style="font-size:14px;flex-shrink:0;">⚡</span><p class="astrip-txt ar">تذكّر تعهدك — أجب بحسب واقعك الحالي فقط، لا بحسب ما تتمنى. النظام يحسب مؤشرات الاتساق والصدق ضمن النتيجة النهائية.</p><p class="astrip-txt en">Remember your pledge — answer based on your current reality only, not what you wish. Consistency and honesty indicators are calculated within the final result.</p></div>
+    <div class="card mb16"><p style="font-size:12px;color:var(--t1);margin:0;">🔒 <span class="ar">لا تُحفظ إجاباتك أو نتيجتك. بعد ظهور التقرير — نزّله أو التقط لقطة شاشة فورًا.</span><span class="en">Nothing stored. After report appears — download or screenshot immediately.</span></p></div>
+    <div style="display:flex;gap:8px;margin-top:18px;">
+      <button class="btn bo" onclick="A.go('s-assess')" style="flex:1;"><span class="ar">← مراجعة</span><span class="en">← Review</span></button>
+      <button class="btn bv" onclick="A.submit()" style="flex:2;"><span class="ar">إرسال وعرض النتيجة ←</span><span class="en">Submit & View Results →</span></button>
+    </div>
+  </div></div>
+</div>
+
+<!-- S6: LOADING — ONLY screen with loading animation -->
+<div id="s-load" class="screen">
+  <div class="lorb"></div>
+  <h2 class="ltitle ar">جارٍ تحليل إجاباتك...</h2>
+  <h2 class="ltitle en">Analyzing your responses...</h2>
+  <div class="lsteps" id="ls">
+    <div class="lstep" id="l0"><div class="ldot"></div><span class="ar">قراءة طبقات التقييم التسع</span><span class="en">Reading 9 assessment layers</span></div>
+    <div class="lstep" id="l1"><div class="ldot"></div><span class="ar">فحص الاتساق ومؤشرات جودة الإجابات</span><span class="en">Checking consistency & response quality</span></div>
+    <div class="lstep" id="l2"><div class="ldot"></div><span class="ar">قياس التوافق مع معايير SO الإنتاجية</span><span class="en">Measuring alignment with SO production standards</span></div>
+    <div class="lstep" id="l3"><div class="ldot"></div><span class="ar">تحديد المسار والجاهزية الفعلية</span><span class="en">Determining path & actual readiness</span></div>
+    <div class="lstep" id="l4"><div class="ldot"></div><span class="ar">إصدار التقرير والرموز الإدارية</span><span class="en">Generating report & admin codes</span></div>
+  </div>
+  <div id="scta">
+    <div class="cta-txt ar">✅ اكتمل التحليل — تقريرك جاهز</div>
+    <div class="cta-txt en">✅ Analysis complete — your report is ready</div>
+    <span class="cta-arr">⬇️</span>
+    <button class="cta-btn" onclick="A.showResult()"><span class="ar">عرض النتيجة الآن</span><span class="en">View Result Now</span></button>
+  </div>
+</div>
+
+<!-- S7: RESULT -->
+<div id="s-result" class="screen">
+  <div class="rhero">
+    <div class="hgrid"></div>
+    <div class="ri">
+      <div class="spill G" id="spill"><span class="sdot G" id="sdot"></span><span id="spill-txt">—</span></div>
+      <div id="path-block" style="margin-bottom:16px;">
+        <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;" class="ar">المسار الرئيسي الموصى به</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;" class="en">Recommended Primary Path</div>
+        <div class="rpath" id="rprimary">—</div>
+        <div class="ralt-l ar">المسار البديل الأقرب</div><div class="ralt-l en">Nearest Alternative</div>
+        <div class="ralt" id="rsecondary">—</div>
+      </div>
+      <div id="npath-block" style="display:none;">
+        <div class="rblocked ar">التقييم الحالي لا يُتيح توصية مسار.<br>راجع التقرير التفصيلي أدناه.</div>
+        <div class="rblocked en">Current assessment does not permit a path recommendation.<br>See detailed report below.</div>
+      </div>
+      <div class="rcode" id="rcode">SO-XXX</div>
+      <div class="rnudge"><div class="rntxt ar">📋 تقريرك الكامل جاهز — انزل للأسفل</div><div class="rntxt en">📋 Full report ready — scroll down</div><span class="rnarr">⬇️</span></div>
+    </div>
+  </div>
+
+  <div class="sw">
+    <div class="siw">
+      <div class="racts mt22">
+        <button class="ract" onclick="A.download()"><span class="ract-ico">⬇️</span><span class="ract-l ar">تنزيل التقرير</span><span class="ract-l en">Download</span><span class="ract-d ar">HTML قابل للطباعة</span><span class="ract-d en">Printable HTML</span></button>
+        <button class="ract" onclick="A.retake()"><span class="ract-ico">🔄</span><span class="ract-l ar">إعادة التقييم</span><span class="ract-l en">Retake</span><span class="ract-d ar">إذا لم تعبّر عنك</span><span class="ract-d en">If result seems off</span></button>
+        <a class="ract" href="https://wa.me/966569400905" target="_blank" rel="noopener"><span class="ract-ico">💬</span><span class="ract-l ar">تواصل رسمي</span><span class="ract-l en">Contact Admin</span><span class="ract-d ar">للمراجعة النهائية</span><span class="ract-d en">Final review</span></a>
+      </div>
+
+      <!-- ARABIC REPORT -->
+      <div id="rpt-ar" dir="rtl" lang="ar">
+        <div class="scard mt26">
+          <div class="scard-hd"><div><div class="scard-hd-t">Saudi Operators — بطاقة الملخص</div><div class="scard-hd-o">وتره للتمكين والريادة والابتكار التنموي · v5.1</div></div><div class="scard-logo">SO</div></div>
+          <div class="scard-bd">
+            <div class="sgrid">
+              <div class="sib"><div class="sil">الاسم</div><div class="siv" id="a-name">—</div></div>
+              <div class="sib"><div class="sil">رمز التقرير</div><div class="siv" id="a-code" style="font-family:var(--fM);font-size:10px;word-break:break-all;">—</div></div>
+              <div class="sib"><div class="sil">تاريخ الإصدار</div><div class="siv" id="a-date">—</div></div>
+              <div class="sib" id="a-suit-box"><div class="sil">حالة الملاءمة</div><div class="siv" id="a-suit">—</div></div>
+              <div class="sib"><div class="sil">المسار الرئيسي</div><div class="siv siv-o" id="a-path">—</div></div>
+              <div class="sib"><div class="sil">المسار البديل</div><div class="siv" id="a-alt">—</div></div>
+              <div class="sib"><div class="sil">مستوى الجاهزية</div><div class="siv siv-v" id="a-ready">—</div></div>
+              <div class="sib"><div class="sil">مستوى الثقة</div><div class="siv" id="a-conf">—</div><div class="cbar mt8"><div class="cbar-f" id="a-cbar" style="width:0%"></div></div></div>
+            </div>
+            <div class="ssec"><div class="ssec-h">نقاط القوة</div><div class="tags" id="a-str-tags"></div></div>
+            <div class="ssec"><div class="ssec-h">جوانب التطوير</div><div class="tags" id="a-dev-tags"></div></div>
+            <div style="background:rgba(72,15,124,.04);border:1px solid var(--b0);border-radius:var(--r1);padding:9px 12px;"><p style="font-size:11px;color:var(--t2);margin:0;">🔒 لم تُحفظ هذه النتيجة. رمزك: <span id="a-code2" style="font-family:var(--fM);color:var(--v);">—</span></p></div>
+          </div>
+        </div>
+        <div class="card mt22">
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">🏁</div><div class="rsec-h">حكم الملاءمة لـ SO</div></div><p class="rp" id="a-suit-txt">—</p></div>
+          <div class="rsec" id="a-path-sec"><div class="rsec-hd"><div class="rsec-ico">🎯</div><div class="rsec-h">المسار الموصى به</div></div><p class="rp" id="a-path-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">📊</div><div class="rsec-h">خريطة المسارات السبعة</div></div><div class="spectrum" id="a-spec"></div></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">⚡</div><div class="rsec-h">مستوى الجاهزية والإنتاجية</div></div><div id="a-rb" class="rb rb-b">—</div><p class="rp" id="a-ready-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">🏗️</div><div class="rsec-h">القدرة التنسيقية والميدانية</div></div><p class="rp" id="a-field-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">🧭</div><div class="rsec-h">قيادة الذات والانضباط الإنتاجي</div></div><p class="rp" id="a-self-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">💪</div><div class="rsec-h">نقاط القوة</div></div><p class="rp" id="a-str-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">🌱</div><div class="rsec-h">جوانب التطوير</div></div><p class="rp" id="a-dev-txt">—</p></div>
+          <div class="rsec" id="a-reco-sec"><div class="rsec-hd"><div class="rsec-ico">🗺️</div><div class="rsec-h">توصيات للتأهل والتطوير</div></div><p class="rp" id="a-reco-txt">—</p></div>
+          <div class="rsec" id="a-risk-sec" style="display:none;"><div class="rsec-hd"><div class="rsec-ico">⚠️</div><div class="rsec-h">ملاحظات الاتساق</div></div><div style="background:var(--Rbg);border:1px solid var(--Rbdr);border-radius:var(--r1);padding:11px 13px;"><p style="font-size:12px;color:var(--R);line-height:1.75;" id="a-risk-txt">—</p></div></div>
+          <div class="acblock"><div class="act">SO-INTERNAL · REF-CODES · v5</div><div class="accodes" id="a-admin"></div></div>
+          <div style="margin-top:16px;padding-top:13px;border-top:1px solid var(--b0);"><p style="font-size:10px;color:var(--t2);margin-bottom:7px;">للتواصل الرسمي:</p><div style="display:flex;gap:11px;flex-wrap:wrap;"><a href="https://bio.site/WTRAH_ELDI" target="_blank" style="font-size:10px;color:var(--v);font-family:var(--fM);">🌐 bio.site/WTRAH_ELDI</a><a href="https://wa.me/966569400905" target="_blank" style="font-size:10px;color:var(--v);font-family:var(--fM);">💬 +966 56 940 0905</a><a href="mailto:Info@wtrah.org.sa" style="font-size:10px;color:var(--v);font-family:var(--fM);">✉️ Info@wtrah.org.sa</a></div></div>
+        </div>
+      </div>
+
+      <div class="bi-div"><div class="bi-line"></div><div class="bi-lbl">ENGLISH REPORT BELOW · التقرير بالإنجليزية أدناه</div><div class="bi-line"></div></div>
+
+      <!-- ENGLISH REPORT -->
+      <div id="rpt-en" dir="ltr" lang="en">
+        <div class="scard">
+          <div class="scard-hd"><div><div class="scard-hd-t">Saudi Operators — Summary Card</div><div class="scard-hd-o">WTRAH for Empowerment, Entrepreneurship & Developmental Innovation · v5.1</div></div><div class="scard-logo">SO</div></div>
+          <div class="scard-bd">
+            <div class="sgrid">
+              <div class="sib"><div class="sil">Name</div><div class="siv" id="e-name">—</div></div>
+              <div class="sib"><div class="sil">Report Code</div><div class="siv" id="e-code" style="font-family:var(--fM);font-size:10px;word-break:break-all;">—</div></div>
+              <div class="sib"><div class="sil">Issue Date</div><div class="siv" id="e-date">—</div></div>
+              <div class="sib" id="e-suit-box"><div class="sil">Suitability Status</div><div class="siv" id="e-suit">—</div></div>
+              <div class="sib"><div class="sil">Primary Path</div><div class="siv siv-o" id="e-path">—</div></div>
+              <div class="sib"><div class="sil">Alternative Path</div><div class="siv" id="e-alt">—</div></div>
+              <div class="sib"><div class="sil">Readiness Level</div><div class="siv siv-v" id="e-ready">—</div></div>
+              <div class="sib"><div class="sil">Result Confidence</div><div class="siv" id="e-conf">—</div><div class="cbar mt8"><div class="cbar-f" id="e-cbar" style="width:0%"></div></div></div>
+            </div>
+            <div class="ssec"><div class="ssec-h" style="flex-direction:row-reverse;">Key Strengths</div><div class="tags" id="e-str-tags"></div></div>
+            <div class="ssec"><div class="ssec-h" style="flex-direction:row-reverse;">Development Areas</div><div class="tags" id="e-dev-tags"></div></div>
+            <div style="background:rgba(72,15,124,.04);border:1px solid var(--b0);border-radius:var(--r1);padding:9px 12px;"><p style="font-size:11px;color:var(--t2);margin:0;">🔒 Not stored. Your code: <span id="e-code2" style="font-family:var(--fM);color:var(--v);">—</span></p></div>
+          </div>
+        </div>
+        <div class="card mt22">
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">🏁</div><div class="rsec-h">SO Suitability Verdict</div></div><p class="rp" id="e-suit-txt">—</p></div>
+          <div class="rsec" id="e-path-sec"><div class="rsec-hd"><div class="rsec-ico">🎯</div><div class="rsec-h">Path Recommendation</div></div><p class="rp" id="e-path-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">📊</div><div class="rsec-h">Seven-Path Spectrum</div></div><div class="spectrum" id="e-spec"></div></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">⚡</div><div class="rsec-h">Readiness & Productivity Level</div></div><div id="e-rb" class="rb rb-b">—</div><p class="rp" id="e-ready-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">🏗️</div><div class="rsec-h">Field & Coordination Capability</div></div><p class="rp" id="e-field-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">🧭</div><div class="rsec-h">Self-Leadership & Productive Discipline</div></div><p class="rp" id="e-self-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">💪</div><div class="rsec-h">Strengths</div></div><p class="rp" id="e-str-txt">—</p></div>
+          <div class="rsec"><div class="rsec-hd"><div class="rsec-ico">🌱</div><div class="rsec-h">Development Areas</div></div><p class="rp" id="e-dev-txt">—</p></div>
+          <div class="rsec" id="e-reco-sec"><div class="rsec-hd"><div class="rsec-ico">🗺️</div><div class="rsec-h">Recommendations for Development & Qualification</div></div><p class="rp" id="e-reco-txt">—</p></div>
+          <div class="rsec" id="e-risk-sec" style="display:none;"><div class="rsec-hd"><div class="rsec-ico">⚠️</div><div class="rsec-h">Consistency Notes</div></div><div style="background:var(--Rbg);border:1px solid var(--Rbdr);border-radius:var(--r1);padding:11px 13px;"><p style="font-size:12px;color:var(--R);line-height:1.75;" id="e-risk-txt">—</p></div></div>
+          <div class="acblock"><div class="act">SO-INTERNAL · REF-CODES · v5</div><div class="accodes" id="e-admin"></div></div>
+          <div style="margin-top:16px;padding-top:13px;border-top:1px solid var(--b0);"><p style="font-size:10px;color:var(--t2);margin-bottom:7px;">Official contact:</p><div style="display:flex;gap:11px;flex-wrap:wrap;"><a href="https://bio.site/WTRAH_ELDI" target="_blank" style="font-size:10px;color:var(--v);font-family:var(--fM);">🌐 bio.site/WTRAH_ELDI</a><a href="https://wa.me/966569400905" target="_blank" style="font-size:10px;color:var(--v);font-family:var(--fM);">💬 +966 56 940 0905</a><a href="mailto:Info@wtrah.org.sa" style="font-size:10px;color:var(--v);font-family:var(--fM);">✉️ Info@wtrah.org.sa</a></div></div>
+        </div>
+      </div>
+
+      <div class="tc mt22 mb22"><button class="btn bo" onclick="A.retake()"><span class="ar">إعادة التقييم من البداية</span><span class="en">Retake from Start</span></button></div>
+    </div>
+
+    <div class="cwrap">
+      <div class="tc">
+        <div class="ph-eye ar tc">للتواصل الرسمي</div><div class="ph-eye en tc">Official Contact</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--t0);margin-bottom:4px;" class="ar">هل تحتاج مراجعة نهائية؟</h3>
+        <h3 style="font-size:16px;font-weight:700;color:var(--t0);margin-bottom:4px;" class="en">Need a Final Review?</h3>
+        <p style="font-size:11px;color:var(--t2);" class="ar">تواصل مع إدارة Saudi Operators عبر القنوات الرسمية</p>
+        <p style="font-size:11px;color:var(--t2);" class="en">Contact Saudi Operators administration through official channels</p>
+      </div>
+      <div class="cgrid">
+        <a href="https://bio.site/WTRAH_ELDI" target="_blank" class="citem"><div class="cico">🌐</div><div class="cl ar">منصات وتره</div><div class="cl en">WTRAH Platforms</div><div class="cv">bio.site/WTRAH_ELDI</div></a>
+        <a href="https://wa.me/966569400905" target="_blank" class="citem"><div class="cico">💬</div><div class="cl">WhatsApp</div><div class="cv">+966 56 940 0905</div></a>
+        <a href="mailto:Info@wtrah.org.sa" class="citem"><div class="cico">✉️</div><div class="cl">Email</div><div class="cv">Info@wtrah.org.sa</div></a>
+      </div>
+    </div>
+    <footer>
+      <p class="ft ar">Saudi Operators · وتره للتمكين والريادة والابتكار التنموي · النسخة 5.1</p>
+      <p class="ft en">Saudi Operators · WTRAH for Empowerment, Entrepreneurship & Developmental Innovation · v5.1</p>
+    </footer>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ════════════════════════════════════════════════════
+   STATIC DATA
+════════════════════════════════════════════════════ */
+const PATHS={
+  spec:   {ar:'المسار التخصصي والمهني',             en:'Specialist & Professional Path'},
+  instit: {ar:'مسار العمل المؤسسي والقيادة',        en:'Institutional Work & Leadership Path'},
+  comm:   {ar:'مسار التواصل والتأثير',              en:'Communication & Influence Path'},
+  mentor: {ar:'مسار الإرشاد والتوجيه',              en:'Mentoring & Guidance Path'},
+  innov:  {ar:'مسار الابتكار والتحديات',            en:'Innovation & Challenges Path'},
+  prog:   {ar:'مسار البرامج والمبادرات',            en:'Programs & Initiatives Path'},
+  entrep: {ar:'مسار ريادة الأعمال والعمل المستقل', en:'Entrepreneurship & Independent Work Path'}
+};
+const PK=Object.keys(PATHS);
+
+const SUIT_D={
+  suitable:  {ar:'مناسب لـ SO ✓',            en:'Suitable for SO ✓',            st:'G'},
+  caution:   {ar:'مناسب بتحفظ ◐',            en:'Conditionally Suitable ◐',     st:'Y'},
+  unsuitable:{ar:'غير مناسب حاليًا ✗',        en:'Not Suitable at This Stage ✗', st:'R'}
+};
+
+const READY_D={
+  independent:{ar:'قادر على الإنتاج المستقل',       en:'Independent Producer',               cls:'rb-a'},
+  active:     {ar:'منتج نشط في مسار محدد',           en:'Active Path Contributor',            cls:'rb-b'},
+  developing: {ar:'في طور التأهيل الإنتاجي',         en:'Productive Readiness in Progress',   cls:'rb-c'},
+  observing:  {ar:'مرحلة الملاحظة والاستيعاب',       en:'Observation & Absorption Phase',     cls:'rb-d'},
+  premature:  {ar:'الانضمام سابق لأوانه حاليًا',     en:'Premature for Joining Now',          cls:'rb-e'}
+};
+
+/* ════════════════════════════════════════════════════
+   QUESTION BANK v5.1 — 50 Questions, 9 Sections
+   DESC RULES: simplify only, no mechanism/goal reveal,
+   no answer direction whatsoever.
+════════════════════════════════════════════════════ */
+const QS=[
+/* SEC 2 — SUITABILITY GATE (Q01-Q07) */
+{id:'Q01',sec:2,secL:{ar:'القسم 2 — الملاءمة المبدئية',en:'Section 2 — Initial Suitability'},type:'likert',
+ text:{ar:'في أي بيئة أكون جزءًا منها، أسعى إلى المساهمة والإنتاج بفاعلية — لا مجرد الحضور.',en:'In any environment I belong to, I actively seek to contribute and produce — not merely be present.'},
+ desc:{ar:'تأمل في بيئاتك الحالية من عمل أو دراسة أو أنشطة. ما الذي يصف نمط مشاركتك فيها أكثر؟',en:'Reflect on your current environments like work, study, or activities. What best describes your participation pattern in them?'},
+ sc:{suit:1.4,prod:1.2}},
+
+{id:'Q02',sec:2,secL:{ar:'القسم 2 — الملاءمة المبدئية',en:'Section 2 — Initial Suitability'},type:'likert',
+ text:{ar:'أستطيع العمل بجدية واستمرارية على مشروع أو مهمة لفترة ممتدة دون الحاجة لدفع خارجي دائم.',en:'I can work seriously and consistently on a project or task for an extended period without needing constant external push.'},
+ desc:{ar:'فكر في آخر مشروع أو مهمة عملت عليها لفترة طويلة. كيف كانت طريقتك في الاستمرار فيها؟',en:'Think of the last project or task you worked on for an extended period. How did you sustain yourself through it?'},
+ sc:{suit:1.3,self_lead:1.4,commit:1.1}},
+
+{id:'Q03',sec:2,secL:{ar:'القسم 2 — الملاءمة المبدئية',en:'Section 2 — Initial Suitability'},type:'options',
+ text:{ar:'طُلب منك إنجاز مهمة مهمة لكنها لا تستدعي ظهورًا أو تقديرًا فوريًا. ماذا تفعل؟',en:'You are asked to complete an important task but it requires no visibility or immediate recognition. What do you do?'},
+ desc:{ar:'المهمة مطلوبة وتخدم الفريق، لكنها تعمل خلف الكواليس. ما الأقرب لتصرفك الفعلي؟',en:'The task is needed and serves the team but works behind the scenes. What is closest to your actual response?'},
+ opts:[{v:5,ar:'أنجزها بجدية — الجدوى أهم من الظهور.',en:'I execute seriously — utility matters more than visibility.'},{v:4,ar:'أنجزها مع قليل من التكيف.',en:'I execute with some adjustment.'},{v:3,ar:'أنجزها إذا رأيت فائدة واضحة لي أيضًا.',en:'I execute if I see clear personal benefit too.'},{v:2,ar:'أتردد وأبحث عن دور أكثر ظهورًا.',en:'I hesitate and look for a more visible role.'},{v:1,ar:'أرفض وأفضّل دورًا أكثر بروزًا.',en:'I decline and prefer a higher-profile role.'}],
+ sc:{suit:1.5,instit:0.8,commit:0.7}},
+
+{id:'Q04',sec:2,secL:{ar:'القسم 2 — الملاءمة المبدئية',en:'Section 2 — Initial Suitability'},type:'likert',
+ text:{ar:'في مجتمعاتي الحالية — أضيف أكثر مما آخذ.',en:'In my current communities — I give more than I take.'},
+ desc:{ar:'قيّم سلوكك الفعلي في المجموعات التي تنتمي إليها الآن، رسمية أو غير رسمية.',en:'Assess your actual behavior in groups you currently belong to, whether formal or informal.'},
+ sc:{suit:1.1,selfcentric_neg:-0.9}},
+
+{id:'Q05',sec:2,secL:{ar:'القسم 2 — الملاءمة المبدئية',en:'Section 2 — Initial Suitability'},type:'forced',
+ text:{ar:'أيهما أصدق في وصف دافعك الحقيقي نحو أي بيئة مهنية؟',en:'Which more honestly describes your true motivation toward any professional environment?'},
+ desc:{ar:'كلا الخيارين طبيعي. اختر ما يصف دافعك الحقيقي — لا ما تراه "الأنسب" للإجابة.',en:'Both options are natural. Choose what honestly describes your drive — not what seems the "right" answer.'},
+ opts:[{v:'A',sc:{suit:5,prod:2},ar:'أ) أريد بيئة أنتج فيها وأبني قيمة ومهارات حقيقية.',en:'A) I want an environment where I produce and build real value and skills.'},{v:'B',sc:{suit:2,img:3},ar:'ب) أريد بيئة تُعزز حضوري المهني وشبكة علاقاتي.',en:'B) I want an environment that enhances my professional presence and network.'}]},
+
+{id:'Q06',sec:2,secL:{ar:'القسم 2 — الملاءمة المبدئية',en:'Section 2 — Initial Suitability'},type:'options',
+ text:{ar:'هل قمت بإنجاز مشروع مصغر أو إعداد ورشة عمل أو إنتاج محتوى أو أي مخرج ملموس بمفردك خلال الـ 6 أشهر الماضية؟',en:'Have you completed a mini-project, prepared a workshop, produced content, or any tangible output on your own in the past 6 months?'},
+ desc:{ar:'المخرج الملموس يعني: تقرير، مبادرة، ورشة عمل، مشروع، خطة، أو أي شيء أنجزته فعلًا وليس مجرد فكرة.',en:'Tangible output means: a report, initiative, workshop, project, plan, or anything you actually completed — not just an idea.'},
+ opts:[{v:5,ar:'نعم — أنجزت شيئًا واضحًا وكاملًا.',en:'Yes — I completed something clear and complete.'},{v:4,ar:'نعم — أنجزت شيئًا جزئيًا أو في طور الإنجاز.',en:'Yes — completed something partial or in progress.'},{v:3,ar:'لا — كانت لديّ أفكار لكن لم أبدأ التنفيذ.',en:'No — I had ideas but did not start executing.'},{v:2,ar:'لا — لم أنتج شيئًا محددًا في هذه الفترة.',en:'No — I produced nothing specific in that period.'},{v:1,ar:'لا — لا أرى نفسي في دور منتج منفرد حاليًا.',en:'No — I do not see myself in an independent producer role currently.'}],
+ sc:{suit:1.8,prod:2.0,commit:0.8},prodGate:true},
+
+{id:'Q07',sec:2,secL:{ar:'القسم 2 — الملاءمة المبدئية',en:'Section 2 — Initial Suitability'},type:'likert',
+ text:{ar:'أؤمن بأن الانتماء لأي مجتمع مهني يعني تحمّل مسؤولية المساهمة — لا مجرد الاستفادة.',en:'I believe belonging to any professional community means carrying the responsibility to contribute — not just benefit.'},
+ desc:{ar:'تأمل تجاربك في المجتمعات والأنشطة السابقة. كيف كانت علاقتك بمفهوم المسؤولية فيها؟',en:'Reflect on past communities or activities. How was your relationship with the concept of responsibility in them?'},
+ sc:{suit:1.0,commit:0.9,selfcentric_neg:-0.6}},
+
+/* SEC 3 — INTERESTS & PATH ORIENTATION (Q08-Q14) */
+{id:'Q08',sec:3,secL:{ar:'القسم 3 — الاهتمامات والاتجاهات',en:'Section 3 — Interests & Orientation'},type:'forced',
+ text:{ar:'من هذه الأنشطة، أيها يجذبك أكثر في مرحلتك الحالية؟',en:'Among these activities, which attracts you most right now?'},
+ desc:{ar:'اختر ما يصف شغفك الفعلي هذه الأيام — لا ما تعتقد أنه الأنسب أو الأفضل.',en:'Choose what describes your genuine interest these days — not what you think is most appropriate.'},
+ opts:[{v:'A',sc:{spec:5,mentor:1},ar:'أ) التعمق في مجال محدد وبناء خبرة حقيقية راسخة.',en:'A) Deep specialization in a specific domain building solid genuine expertise.'},{v:'B',sc:{instit:4,prog:3},ar:'ب) تنظيم الأمور وضمان سير العمل بشكل منتظم ومنضبط.',en:'B) Organizing things and ensuring smooth, disciplined workflow.'},{v:'C',sc:{comm:5,mentor:1},ar:'ج) التحدث أمام الآخرين والإقناع وقيادة النقاشات.',en:'C) Speaking publicly, persuading, and leading discussions.'},{v:'D',sc:{mentor:5,comm:1},ar:'د) مرافقة أشخاص في رحلتهم ومساعدتهم على النمو.',en:'D) Accompanying people on their journey and helping them grow.'}]},
+
+{id:'Q09',sec:3,secL:{ar:'القسم 3 — الاهتمامات والاتجاهات',en:'Section 3 — Interests & Orientation'},type:'forced',
+ text:{ar:'من هذه الأنشطة أيضًا، أيها يجذبك أكثر؟',en:'Also among these, which attracts you most?'},
+ desc:{ar:'لكل شخص نمط واضح في ما يجذبه — اختر ما يلامس واقعك الحالي فعلًا.',en:'Everyone has a clear attraction pattern — choose what genuinely resonates with your current reality.'},
+ opts:[{v:'A',sc:{innov:5,entrep:2},ar:'أ) المشاركة في تحديات وحل مشكلات تحت ضغط حقيقي.',en:'A) Participating in challenges and solving problems under real pressure.'},{v:'B',sc:{prog:5,instit:2},ar:'ب) تصميم مبادرة أو برنامج من الصفر وإيصاله للناس.',en:'B) Designing an initiative or program from scratch and delivering it.'},{v:'C',sc:{entrep:5,innov:2},ar:'ج) بناء مشروع أو خدمة تصل إلى سوق حقيقي.',en:'C) Building a project or service that reaches a real market.'},{v:'D',sc:{spec:2,mentor:2},ar:'د) لا أزال أستكشف ولم أحسم ما يجذبني أكثر.',en:'D) I am still exploring and have not settled on what attracts me most.'}]},
+
+{id:'Q10',sec:3,secL:{ar:'القسم 3 — الاهتمامات والاتجاهات',en:'Section 3 — Interests & Orientation'},type:'options',
+ text:{ar:'ساعتان حرتان أمامك الآن — ماذا ستفعل فيهما فعلًا؟',en:'Two free hours ahead — what would you actually do with them?'},
+ desc:{ar:'ابتعد عن الإجابة المثالية. ما الذي تجد نفسك تفعله فعلًا في مثل هذه الأوقات؟',en:'Set aside the ideal answer. What do you actually find yourself doing in such moments?'},
+ opts:[{v:5,oS:{spec:5},ar:'أقرأ أو أتعلم في مجالي التخصصي المحدد.',en:'I read or learn in my specific specialty field.'},{v:4,oS:{instit:4,prog:3},ar:'أنظم مهمة أو مشروعًا معلقًا.',en:'I organize a pending task or project.'},{v:3,oS:{comm:4,mentor:3},ar:'أتواصل مع أشخاص أو أطور علاقة مهنية.',en:'I connect with people or develop a professional relationship.'},{v:2,oS:{entrep:5,innov:2},ar:'أعمل على فكرة أو مشروع شخصي.',en:'I work on a personal idea or project.'},{v:1,oS:{innov:5,entrep:1},ar:'أبحث عن تحدٍّ أو مسابقة لأشارك فيها.',en:'I look for a challenge or competition to enter.'}]},
+
+{id:'Q11',sec:3,secL:{ar:'القسم 3 — الاهتمامات والاتجاهات',en:'Section 3 — Interests & Orientation'},type:'likert',
+ text:{ar:'يهمني أن أكون المرجع الأول في مجال محدد — يُؤخذ رأيي فيه ويُبنى عليه.',en:'It matters to me to be the primary reference in a specific domain — one where my opinion is sought and relied upon.'},
+ desc:{ar:'هل تسعى للعمق في مجال واحد، أم تجد نفسك مرتاحًا للتنقل بين مجالات متعددة دون تعمق؟',en:'Do you seek depth in one field, or are you comfortable moving across multiple areas without deep specialization?'},
+ sc:{spec:1.3,mentor:0.5}},
+
+{id:'Q12',sec:3,secL:{ar:'القسم 3 — الاهتمامات والاتجاهات',en:'Section 3 — Interests & Orientation'},type:'likert',
+ text:{ar:'أشعر بارتياح أكبر حين أعمل ضمن هيكل واضح ومنظم — جداول وأدوار وإجراءات.',en:'I feel more comfortable working within a clear organized structure — schedules, defined roles, documented procedures.'},
+ desc:{ar:'هل الجداول الواضحة والأدوار المحددة تريحك أم تقيّدك؟ فكر في كيفية عملك الأفضل.',en:'Do clear schedules and defined roles comfort or constrain you? Think about how you work best.'},
+ sc:{instit:1.1,prog:0.8}},
+
+{id:'Q13',sec:3,secL:{ar:'القسم 3 — الاهتمامات والاتجاهات',en:'Section 3 — Interests & Orientation'},type:'likert',
+ text:{ar:'أجد نفسي في أفضل حالاتي عند بناء شيء ملموس من الصفر — مشروع أو محتوى أو مبادرة.',en:'I find myself at my best when building something tangible from scratch — a project, content, or initiative.'},
+ desc:{ar:'هل تنجذب لعملية البناء والإنشاء، أم تفضل التطوير والتحسين على ما هو موجود بالفعل؟',en:'Are you drawn to the building and creation process, or do you prefer improving what already exists?'},
+ sc:{entrep:1.2,prog:1.0,innov:0.8}},
+
+{id:'Q14',sec:3,secL:{ar:'القسم 3 — الاهتمامات والاتجاهات',en:'Section 3 — Interests & Orientation'},type:'forced',
+ text:{ar:'عند التفكير في دورك داخل مجتمع مهني — أيهما أقرب لطبيعتك؟',en:'When thinking about your role inside a professional community — which is closer to your nature?'},
+ desc:{ar:'لا توجد إجابة أفضل من الأخرى. ما الأقرب لطريقتك الطبيعية في المساهمة؟',en:'Neither answer is better. What is closest to your natural contribution style?'},
+ opts:[{v:'A',sc:{spec:4,innov:2,entrep:1},ar:'أ) أعمل بعمق في مجالي وأُنتج مخرجات عالية الجودة فيه.',en:'A) I work deeply in my domain and produce high-quality outputs within it.'},{v:'B',sc:{comm:3,mentor:3,prog:2},ar:'ب) أتواصل وأُأثر وأُيسّر وأدعم الآخرين في مساراتهم.',en:'B) I communicate, influence, facilitate, and support others in their paths.'}]},
+
+/* SEC 4 — WORK STYLE & COMMITMENT (Q15-Q22) */
+{id:'Q15',sec:4,secL:{ar:'القسم 4 — أسلوب العمل والالتزام',en:'Section 4 — Work Style & Commitment'},type:'likert',
+ text:{ar:'ما بدأته أكمله — حتى حين يخف الحماس في منتصف الطريق.',en:'What I start, I complete — even when enthusiasm fades midway.'},
+ desc:{ar:'فكر في المشاريع والمهام التي أخذتها على عاتقك في الأشهر الأخيرة. ما الذي حدث معها؟',en:'Think about projects and tasks you took on in recent months. What actually happened with them?'},
+ sc:{suit:1.0,commit:1.5,instit:0.8}},
+
+{id:'Q16',sec:4,secL:{ar:'القسم 4 — أسلوب العمل والالتزام',en:'Section 4 — Work Style & Commitment'},type:'options',cKey:'ft1',
+ text:{ar:'في الستة أشهر الماضية، كم مرة بدأت شيئًا مهمًا ولم تكمله؟',en:'In the past six months, how many times did you start something important and not complete it?'},
+ desc:{ar:'لا يوجد حكم هنا. قيّم واقعك بهدوء كامل.',en:'No judgment here. Assess your reality with complete calm.'},
+ opts:[{v:5,ar:'نادرًا جدًا أو لم يحدث.',en:'Very rarely or never.'},{v:4,ar:'مرة أو مرتين — لأسباب خارجة عن إرادتي.',en:'Once or twice — due to circumstances beyond my control.'},{v:3,ar:'عدة مرات — لديّ نمط من البدايات القوية.',en:'Several times — I have a strong-start pattern.'},{v:2,ar:'كثيرًا — أجد صعوبة في الاستمرار.',en:'Often — I struggle to persist.'},{v:1,ar:'معظم الأشياء — الاستمرارية تحدٍّ حقيقي.',en:'Most things — continuity is a real challenge.'}],
+ sc:{suit:1.1,commit:1.5,prod:0.9}},
+
+{id:'Q17',sec:4,secL:{ar:'القسم 4 — أسلوب العمل والالتزام',en:'Section 4 — Work Style & Commitment'},type:'likert',
+ text:{ar:'أستطيع الالتزام بمواعيد ومهام ثابتة لفترة ستة أشهر متواصلة في ظل وضعي الحالي.',en:'I can commit to fixed schedules and tasks for six continuous months given my current situation.'},
+ desc:{ar:'فكر في ظروفك الفعلية الآن — العمل، الدراسة، الالتزامات الأسرية. هل تتيح لك الثبات؟',en:'Think about your actual current circumstances — work, study, family commitments. Do they allow for consistency?'},
+ sc:{suit:1.0,commit:1.3,instit:0.9}},
+
+{id:'Q18',sec:4,secL:{ar:'القسم 4 — أسلوب العمل والالتزام',en:'Section 4 — Work Style & Commitment'},type:'forced',
+ text:{ar:'في العمل الجماعي، أيهما يصفك أكثر؟',en:'In team work, which describes you more?'},
+ desc:{ar:'اختر الأقرب لتصرفك الطبيعي — لا ما تتمنى أن تكونه.',en:'Choose closest to your natural behavior — not who you wish to be.'},
+ opts:[{v:'A',sc:{instit:4,prog:3,suit:4},ar:'أ) أتحمل المسؤولية كاملةً وأُطلع الفريق بانتظام.',en:'A) I take full responsibility and keep the team regularly updated.'},{v:'B',sc:{suit:2,spec:2},ar:'ب) أُنجز ما يُطلب مني — التواصل والمتابعة ليست أولويتي.',en:'B) I complete what is asked — communication and follow-up are not my priority.'}]},
+
+{id:'Q19',sec:4,secL:{ar:'القسم 4 — أسلوب العمل والالتزام',en:'Section 4 — Work Style & Commitment'},type:'likert',iGate:true,
+ text:{ar:'أقدّر المهام التشغيلية غير البارزة (التقارير، التنظيم، المتابعة) بنفس الجدية التي أقدّر بها المهام البارزة.',en:'I value non-glamorous operational tasks (reports, organizing, follow-up) with the same seriousness as high-profile tasks.'},
+ desc:{ar:'مثلًا: تسجيل محاضر الاجتماعات، إعداد الجداول الزمنية، متابعة المواعيد. هل هذا يبدو لك طبيعيًا أم محبطًا؟',en:'E.g.: recording meeting minutes, preparing timelines, tracking deadlines. Does this feel normal or demotivating to you?'},
+ sc:{instit:1.7,suit:0.7,prod:0.7}},
+
+{id:'Q20',sec:4,secL:{ar:'القسم 4 — أسلوب العمل والالتزام',en:'Section 4 — Work Style & Commitment'},type:'options',
+ text:{ar:'أسلوب عملك الطبيعي في المشاريع؟',en:'Your natural working style on projects?'},
+ desc:{ar:'اختر ما يصف طريقتك الفعلية — لا الأسلوب الذي تراه مثاليًا.',en:'Choose what describes your actual method — not the style you see as ideal.'},
+ opts:[{v:5,oS:{instit:5,prog:3},ar:'أخطط ببنية واضحة وأتابع وأضمن التسليم في وقته.',en:'I plan with clear structure, follow up, and ensure on-time delivery.'},{v:4,oS:{innov:4,entrep:3},ar:'أبدأ بقوة وأتكيف مع التغييرات في الطريق.',en:'I start strong and adapt to changes along the way.'},{v:3,oS:{spec:5,mentor:1},ar:'أركز على العمق والجودة ولو استغرق وقتًا أطول.',en:'I focus on depth and quality even if it takes longer.'},{v:2,oS:{comm:4,mentor:3},ar:'أتعاون مع الآخرين والعمل يخرج من التفاعل.',en:'I collaborate and work emerges from interaction.'},{v:1,oS:{entrep:4,spec:2},ar:'أعمل بطريقتي وأُسلّم النتيجة دون تعقيد.',en:'I work my own way and deliver results without overcomplicating.'}]},
+
+{id:'Q21',sec:4,secL:{ar:'القسم 4 — أسلوب العمل والالتزام',en:'Section 4 — Work Style & Commitment'},type:'likert',
+ text:{ar:'أستطيع الانسجام مع قرارات جماعية حتى حين تختلف عن رأيي الشخصي.',en:'I can align with collective decisions even when they differ from my personal opinion.'},
+ desc:{ar:'فكر في مواقف اختلفت فيها مع قرار مجموعتك. ما الذي فعلته في الغالب؟',en:'Think of situations where you disagreed with your group\'s decision. What did you typically do?'},
+ sc:{instit:1.0,suit:0.7,prog:0.6}},
+
+{id:'Q22',sec:4,secL:{ar:'القسم 4 — أسلوب العمل والالتزام',en:'Section 4 — Work Style & Commitment'},type:'forced',iGate:true,
+ text:{ar:'عُرض عليك دور مسؤولية حقيقي داخل مجتمع — يتطلب جهدًا خلف الكواليس أكثر من الظهور. ماذا تفعل؟',en:'You are offered a real responsibility role in a community — requiring more behind-the-scenes effort than visibility. What do you do?'},
+ desc:{ar:'أدوار المسؤولية الحقيقية تعني: متابعة التفاصيل، حل المشكلات، التواصل المستمر — وأحيانًا دون تقدير فوري.',en:'Real responsibility roles mean: tracking details, solving problems, constant communication — sometimes without immediate recognition.'},
+ opts:[{v:'A',sc:{instit:5,suit:4,commit:3},ar:'أ) أقبل — هذا هو جوهر الدور الحقيقي وأفهمه.',en:'A) I accept — this is the essence of a real role and I understand it.'},{v:'B',sc:{instit:2,suit:2,img:3},ar:'ب) أتردد — أفضل الأدوار ذات الصدى والظهور الأكبر.',en:'B) I hesitate — I prefer roles with more resonance and visibility.'}]},
+
+/* SEC 5 — SELF-LEADERSHIP & REMOTE DISCIPLINE (Q23-Q28) */
+{id:'Q23',sec:5,secL:{ar:'القسم 5 — قيادة الذات والانضباط عن بعد',en:'Section 5 — Self-Leadership & Remote Discipline'},type:'likert',
+ text:{ar:'أستطيع تحديد أهدافي الأسبوعية بنفسي، والعمل عليها بانتظام دون حاجة لمشرف أو متابع.',en:'I can set my own weekly goals and work on them consistently without needing a supervisor or follow-up person.'},
+ desc:{ar:'قيّم قدرتك الفعلية على التنظيم الذاتي في الأيام التي لا يوجد فيها أحد يتابعك.',en:'Assess your actual ability for self-organization on days when no one is following up with you.'},
+ sc:{self_lead:1.6,suit:0.9,prod:0.8}},
+
+{id:'Q24',sec:5,secL:{ar:'القسم 5 — قيادة الذات والانضباط عن بعد',en:'Section 5 — Self-Leadership & Remote Discipline'},type:'options',
+ text:{ar:'عند العمل بشكل مستقل (عن بعد أو منفردًا)، ما الذي يصفك بشكل أكثر دقة؟',en:'When working independently (remotely or alone), which most accurately describes you?'},
+ desc:{ar:'فكر في أوقات عملت فيها بدون رقابة أو ضغط خارجي. ما الذي يحدث عادةً؟',en:'Think of times you worked without oversight or external pressure. What typically happens?'},
+ opts:[{v:5,ar:'أنتج بنفس مستوى إنتاجيتي أو أعلى — أعمل بنظام واضح.',en:'I produce at the same or higher level — I work with a clear system.'},{v:4,ar:'أنتج بشكل جيد مع بعض التشتت أحيانًا.',en:'I produce well with some occasional distraction.'},{v:3,ar:'أحتاج إلى تنظيم خارجي أحيانًا لأبقى على المسار.',en:'I sometimes need external structure to stay on track.'},{v:2,ar:'التشتت يؤثر على إنتاجيتي بشكل ملحوظ.',en:'Distraction noticeably affects my productivity.'},{v:1,ar:'أنتج أفضل بكثير تحت الرقابة المباشرة.',en:'I produce much better under direct supervision.'}],
+ sc:{self_lead:1.5,prod:1.0,field:0.6}},
+
+{id:'Q25',sec:5,secL:{ar:'القسم 5 — قيادة الذات والانضباط عن بعد',en:'Section 5 — Self-Leadership & Remote Discipline'},type:'likert',
+ text:{ar:'أستطيع إدارة وقتي وأولوياتي بفاعلية حين أعمل على عدة مهام متزامنة بدون توجيه مستمر.',en:'I can effectively manage my time and priorities when working on multiple simultaneous tasks without constant direction.'},
+ desc:{ar:'هل سبق لك أن عملت على أكثر من مهمة في وقت واحد دون مشرف؟ كيف كانت تجربتك؟',en:'Have you worked on multiple tasks simultaneously without a supervisor? How was that experience?'},
+ sc:{self_lead:1.4,instit:0.7,prod:0.7}},
+
+{id:'Q26',sec:5,secL:{ar:'القسم 5 — قيادة الذات والانضباط عن بعد',en:'Section 5 — Self-Leadership & Remote Discipline'},type:'options',
+ text:{ar:'منحتك فترة عمل حر لأسبوعين كاملين — لا مشرف ولا مواعيد خارجية. ماذا سيحدث؟',en:'You are given two full free-work weeks — no supervisor, no external deadlines. What happens?'},
+ desc:{ar:'تأمل هذا السيناريو بواقعية. ما الذي يحدث فعلًا في حياتك عند غياب القيود الخارجية؟',en:'Consider this scenario realistically. What actually happens in your life when external constraints are absent?'},
+ opts:[{v:5,ar:'أخطط بشكل مستقل وأنجز مشاريع ذات قيمة.',en:'I plan independently and complete valuable projects.'},{v:4,ar:'أنتج بشكل جيد مع قليل من التشتت في البداية.',en:'I produce well with some initial distraction.'},{v:3,ar:'أبدأ بحماس لكن الوتيرة تنخفض تدريجيًا.',en:'I start enthusiastically but pace gradually drops.'},{v:2,ar:'أجد صعوبة في الحفاظ على الإنتاجية بدون ضغط.',en:'I struggle to maintain productivity without pressure.'},{v:1,ar:'أحتاج بنية خارجية للحفاظ على إنتاجيتي.',en:'I need external structure to maintain productivity.'}],
+ sc:{self_lead:1.5,prod:1.0}},
+
+{id:'Q27',sec:5,secL:{ar:'القسم 5 — قيادة الذات والانضباط عن بعد',en:'Section 5 — Self-Leadership & Remote Discipline'},type:'likert',
+ text:{ar:'عند حضور اجتماع أو جلسة عبر الإنترنت، أحضر ذهنيًا وأساهم بفاعلية تمامًا كما أفعل وجهًا لوجه.',en:'When attending an online meeting or session, I am mentally present and contribute just as effectively as in-person.'},
+ desc:{ar:'فكر في آخر اجتماع أو جلسة تدريبية أونلاين شاركت فيها. ما مستوى مشاركتك الفعلية؟',en:'Think of the last online meeting or training session you attended. What was your actual participation level?'},
+ sc:{self_lead:1.1,field:0.8,prod:0.6}},
+
+{id:'Q28',sec:5,secL:{ar:'القسم 5 — قيادة الذات والانضباط عن بعد',en:'Section 5 — Self-Leadership & Remote Discipline'},type:'likert',
+ text:{ar:'عند مواجهة عقبة في عمل مستقل — أبحث عن حل وأتابع بنفسي قبل أن أطلب المساعدة.',en:'When facing an obstacle in independent work — I search for a solution and follow through myself before seeking help.'},
+ desc:{ar:'هل تميل إلى إيجاد حلول بنفسك أولًا، أم أن طلب المساعدة يأتي كخطوة مبكرة؟',en:'Do you tend to find solutions yourself first, or does seeking help typically come as an early step?'},
+ sc:{self_lead:1.3,prod:0.7,entrep:0.6}},
+
+/* SEC 6 — FIELD & COORDINATION (Q29-Q33) */
+{id:'Q29',sec:6,secL:{ar:'القسم 6 — القدرة التنسيقية والميدانية',en:'Section 6 — Field & Coordination Capability'},type:'options',
+ text:{ar:'كُلِّفت بتنسيق ورشة عمل أو جلسة حوارية بمفردك — من التخطيط للتنفيذ. ما الأقرب لتصرفك؟',en:'You are tasked solo with coordinating a workshop or dialogue session — from planning to execution. What is closest to your response?'},
+ desc:{ar:'التنسيق يشمل: التواصل مع المشاركين، تحضير المحتوى، إدارة الوقت، وضمان جودة الجلسة.',en:'Coordination includes: contacting participants, preparing content, managing time, and ensuring session quality.'},
+ opts:[{v:5,ar:'أتحمسه وأبدأ فورًا بتفاصيل التنفيذ.',en:'I embrace it and immediately begin execution details.'},{v:4,ar:'أقبله وأتعامل معه بتنظيم وإتقان.',en:'I accept and handle it with organization and proficiency.'},{v:3,ar:'أقبله لكن أفضل وجود شخص يساعدني.',en:'I accept but prefer having someone help me.'},{v:2,ar:'أتردد — الإدارة المستقلة الكاملة تضغط عليّ.',en:'I hesitate — full solo management puts pressure on me.'},{v:1,ar:'أفضل أن يكون لديّ فريق لا أن أكون المنسق المنفرد.',en:'I prefer having a team rather than being the sole coordinator.'}],
+ sc:{field:1.6,prog:1.0,instit:0.7,suit:0.8}},
+
+{id:'Q30',sec:6,secL:{ar:'القسم 6 — القدرة التنسيقية والميدانية',en:'Section 6 — Field & Coordination Capability'},type:'likert',
+ text:{ar:'أستطيع الانتقال ميدانيًا وتمثيل مبادرة أو برنامج أمام جمهور لا أعرفه في مدينة مختلفة.',en:'I can travel on-site and represent an initiative or program before an audience I do not know in a different city.'},
+ desc:{ar:'هل يمكنك فعليًا الذهاب لمكان جديد وتقديم شيء أمام أشخاص لا تعرفهم؟ فكر في الجانب العملي واللوجستي.',en:'Can you actually travel somewhere new and present something to unfamiliar people? Think about the practical and logistical side.'},
+ sc:{field:1.5,suit:0.7,comm:0.6}},
+
+{id:'Q31',sec:6,secL:{ar:'القسم 6 — القدرة التنسيقية والميدانية',en:'Section 6 — Field & Coordination Capability'},type:'likert',
+ text:{ar:'أستطيع تقديم ورشة عمل أو عرض احترافي عبر الإنترنت بجودة لا تقل عن التقديم وجهًا لوجه.',en:'I can deliver a professional workshop or presentation online at quality no less than in-person delivery.'},
+ desc:{ar:'هل سبق لك تقديم أي شيء لمجموعة عبر الإنترنت؟ كيف وصفت تجربتك؟',en:'Have you delivered anything to a group online before? How would you describe that experience?'},
+ sc:{field:1.2,comm:0.9,self_lead:0.5}},
+
+{id:'Q32',sec:6,secL:{ar:'القسم 6 — القدرة التنسيقية والميدانية',en:'Section 6 — Field & Coordination Capability'},type:'options',
+ text:{ar:'مهمة ميدانية مستقلة: تواصل مع 20 شخصًا في منطقتك ودعوتهم لجلسة خلال أسبوع. ما الأقرب؟',en:'Independent field task: reach 20 people in your area and invite them to a session within a week. What is closest?'},
+ desc:{ar:'تأمل قدرتك الفعلية وظروفك اللوجستية الحالية — لا ما تتمنى أن تكون قادرًا عليه.',en:'Reflect on your actual capability and current logistical circumstances — not what you wish you could do.'},
+ opts:[{v:5,ar:'ضمن قدرتي — أستطيع تنفيذها بتخطيط جيد.',en:'Within my capability — I can execute with good planning.'},{v:4,ar:'محتملة — ستحتاج مني جهدًا إضافيًا.',en:'Possible — will require extra effort from me.'},{v:3,ar:'صعبة — لكن يمكنني المحاولة.',en:'Challenging — but I can try.'},{v:2,ar:'صعبة جدًا في ظروفي الحالية.',en:'Very difficult given my current circumstances.'},{v:1,ar:'خارج إمكانياتي الحالية.',en:'Beyond my current capabilities.'}],
+ sc:{field:1.5,prod:0.8,suit:0.6}},
+
+{id:'Q33',sec:6,secL:{ar:'القسم 6 — القدرة التنسيقية والميدانية',en:'Section 6 — Field & Coordination Capability'},type:'options',
+ text:{ar:'أيهما يصف قدرتك التنسيقية المستقلة بشكل أدق؟',en:'Which most accurately describes your independent coordination capability?'},
+ desc:{ar:'قيّم نفسك بصدق بناءً على تجارب فعلية — لا على ما تتوقع أن تكون قادرًا عليه.',en:'Assess yourself honestly based on actual experiences — not what you expect to be capable of.'},
+ opts:[{v:5,ar:'أخطط وأنفذ وأتابع باستقلالية وفاعلية.',en:'I plan, execute, and follow up independently and effectively.'},{v:4,ar:'أنجح في معظم الأحيان مع بعض الارتباك في التفاصيل.',en:'I succeed most times with some confusion in details.'},{v:3,ar:'أحتاج توجيهًا في البداية ثم أستقل.',en:'I need initial guidance then become independent.'},{v:2,ar:'أجد صعوبة في إدارة جميع التفاصيل وحدي.',en:'I struggle managing all details alone.'},{v:1,ar:'لم أجرب ولا أرى نفسي في هذا الدور.',en:'I have not tried and do not see myself in this role.'}],
+ sc:{field:1.4,prod:0.8,suit:0.6}},
+
+/* SEC 7 — LEARNING, GROWTH & PASSION (Q34-Q38) */
+{id:'Q34',sec:7,secL:{ar:'القسم 7 — التعلم والنمو والشغف',en:'Section 7 — Learning, Growth & Passion'},type:'forced',
+ text:{ar:'عند مواجهة تحدٍّ جديد تمامًا، أيهما أقرب لطريقتك الفعلية؟',en:'When facing a completely new challenge, which is closer to your actual approach?'},
+ desc:{ar:'كلا الأسلوبين له قيمته في سياقات مختلفة. ما الذي يصف سلوكك الفعلي في مثل هذه المواقف؟',en:'Both styles have value in different contexts. What describes your actual behavior in such situations?'},
+ opts:[{v:'A',sc:{innov:4,entrep:4,field:2},ar:'أ) أبدأ وأتعلم في الطريق — الخطأ جزء لا مفر منه.',en:'A) I start and learn along the way — mistakes are an inevitable part.'},{v:'B',sc:{spec:4,prog:3,instit:2},ar:'ب) أفهم الصورة الكاملة أولًا ثم أتصرف بثقة.',en:'B) I understand the full picture first then act with confidence.'}]},
+
+{id:'Q35',sec:7,secL:{ar:'القسم 7 — التعلم والنمو والشغف',en:'Section 7 — Learning, Growth & Passion'},type:'options',
+ text:{ar:'تلقيت ملاحظة نقدية مباشرة على عمل قدّمته. ما ردّك الأكثر احتمالًا؟',en:'You received direct critical feedback on work you presented. What is your most likely response?'},
+ desc:{ar:'فكر في آخر مرة واجهت فيها نقدًا مباشرًا. ما الذي شعرت به وفعلته فعلًا؟',en:'Think of the last time you faced direct criticism. What did you actually feel and do?'},
+ opts:[{v:5,ar:'أستمع وأفهم وأبحث عن تحسين فوري.',en:'I listen, understand, and immediately seek improvement.'},{v:4,ar:'أحتاج وقتًا للاستيعاب لكن في النهاية أستفيد.',en:'I need time to absorb it but ultimately benefit.'},{v:3,ar:'أقبلها عقلًا لكن أشعر بضيق داخلي.',en:'I accept it mentally but feel internal discomfort.'},{v:2,ar:'أجد نفسي أبرر اختياراتي.',en:'I find myself justifying my choices.'},{v:1,ar:'الملاحظات السلبية تؤثر عليّ سلبًا لفترة.',en:'Negative feedback affects me negatively for a period.'}],
+ sc:{suit:0.9,instit:0.7,prod:0.6}},
+
+{id:'Q36',sec:7,secL:{ar:'القسم 7 — التعلم والنمو والشغف',en:'Section 7 — Learning, Growth & Passion'},type:'likert',
+ text:{ar:'أتعلم من مجالي بشكل مستمر — أقرأ أو أحضر محتوى أو أتدرب بانتظام حتى دون إلزام خارجي.',en:'I learn continuously from my field — I read, consume content, or train regularly even without external obligation.'},
+ desc:{ar:'هل التعلم المستمر عادة فعلية لديك؟ أم أنه يحدث بشكل رئيسي حين يُطلب منك؟',en:'Is continuous learning an actual habit for you? Or does it primarily happen when someone requires it?'},
+ sc:{spec:1.1,passion:1.3,suit:0.7}},
+
+{id:'Q37',sec:7,secL:{ar:'القسم 7 — التعلم والنمو والشغف',en:'Section 7 — Learning, Growth & Passion'},type:'likert',
+ text:{ar:'لديّ مجال أو موضوع يشعلني بشكل واضح — أعود إليه من تلقاء نفسي وبشكل متكرر.',en:'I have a field or topic that clearly ignites me — I return to it on my own repeatedly.'},
+ desc:{ar:'الشغف الحقيقي يظهر في الأوقات الحرة. هل هناك مجال تعود إليه تلقائيًا حين يكون لديك وقت؟',en:'Real passion shows in free time. Is there a field you return to automatically when you have time?'},
+ sc:{spec:1.0,passion:1.4,entrep:0.5}},
+
+{id:'Q38',sec:7,secL:{ar:'القسم 7 — التعلم والنمو والشغف',en:'Section 7 — Learning, Growth & Passion'},type:'options',
+ text:{ar:'بعد إنجاز مشروع أو مرحلة — ما الذي تفعله عادةً؟',en:'After completing a project or phase — what do you typically do?'},
+ desc:{ar:'ما الذي يحدث فعلًا بعد انتهاء أي مشروع أو مهمة مهمة في تجاربك؟',en:'What actually happens after any significant project or task ends in your real experiences?'},
+ opts:[{v:5,oS:{spec:4,instit:4},ar:'أراجع أدائي وأستخلص دروسًا وأطبقها لاحقًا.',en:'I review my performance, draw lessons, and apply them later.'},{v:4,oS:{prog:3,comm:2},ar:'أحتفل بالإنجاز ثم أتطلع للتحدي القادم.',en:'I celebrate the achievement then look toward the next challenge.'},{v:3,oS:{entrep:3,innov:3},ar:'أنتقل مباشرة لشيء جديد.',en:'I move directly to something new.'},{v:2,oS:{mentor:3,comm:2},ar:'أشارك التجربة مع الآخرين.',en:'I share the experience with others.'},{v:1,oS:{},ar:'أشعر بالارتياح لانتهائه وأحتاج وقتًا للراحة.',en:'I feel relieved it is over and need time to rest.'}]},
+
+/* SEC 8 — VALUES & ALIGNMENT (Q39-Q43) */
+{id:'Q39',sec:8,secL:{ar:'القسم 8 — القيم والمواءمة',en:'Section 8 — Values & Alignment'},type:'likert',
+ text:{ar:'أؤمن بأن الاحترافية حاضرة حتى في المبادرات غير الربحية والأنشطة الشبابية.',en:'I believe professionalism exists even in non-profit initiatives and youth activities.'},
+ desc:{ar:'هل تتوقع معايير جودة وانضباط في الأنشطة التطوعية بنفس ما تتوقعه في بيئة العمل؟',en:'Do you expect quality and discipline standards in voluntary activities the same as in a work environment?'},
+ sc:{suit:0.9,instit:0.8,prod:0.6}},
+
+{id:'Q40',sec:8,secL:{ar:'القسم 8 — القيم والمواءمة',en:'Section 8 — Values & Alignment'},type:'likert',
+ text:{ar:'النجاح الجماعي المنتج أكثر إرضاءً لي من التميز الفردي البارز.',en:'Productive collective success is more satisfying to me than individual standout recognition.'},
+ desc:{ar:'تأمل تجاربك في الفرق والمجموعات. ما الذي كان يشعرك بالرضا الحقيقي فيها؟',en:'Reflect on your team and group experiences. What genuinely made you feel satisfied in them?'},
+ sc:{suit:0.8,instit:0.8,selfcentric_neg:-0.6}},
+
+{id:'Q41',sec:8,secL:{ar:'القسم 8 — القيم والمواءمة',en:'Section 8 — Values & Alignment'},type:'options',
+ text:{ar:'زميل قدّم عملًا به أخطاء واضحة. ماذا تفعل؟',en:'A colleague submitted work with clear errors. What do you do?'},
+ desc:{ar:'فكر في ما تفعله فعلًا في مثل هذه المواقف — لا ما تتمنى أن تفعله.',en:'Think about what you actually do in such situations — not what you wish you would do.'},
+ opts:[{v:5,ar:'أتحدث معه بهدوء وأشاركه ملاحظتي بشكل بنّاء.',en:'I speak calmly and share my observation constructively.'},{v:4,ar:'أُبلّغ المسؤول وأترك الأمر له.',en:'I inform the responsible person and leave it to them.'},{v:3,ar:'أتجاهل تفاديًا للاحتكاك.',en:'I ignore it to avoid friction.'},{v:2,ar:'أُصلح بصمت دون إخباره.',en:'I fix it silently without telling them.'},{v:1,ar:'لا أتدخل — كل شخص مسؤول عن عمله.',en:'I do not intervene — everyone is responsible.'}],
+ sc:{suit:0.7,instit:0.7,mentor:0.6}},
+
+{id:'Q42',sec:8,secL:{ar:'القسم 8 — القيم والمواءمة',en:'Section 8 — Values & Alignment'},type:'likert',
+ text:{ar:'أسعى لأن يكون لعملي أثر خارج مصلحتي الشخصية المباشرة.',en:'I strive for my work to have impact beyond my direct personal interest.'},
+ desc:{ar:'هل يدفعك إحساس بالمسؤولية تجاه المجتمع أو البيئة المحيطة؟ أم أن المصلحة الشخصية هي المحرك الأقوى؟',en:'Are you driven by community responsibility, or is personal interest the stronger driver?'},
+ sc:{suit:0.7,prog:0.8,mentor:0.7,selfcentric_neg:-0.5}},
+
+{id:'Q43',sec:8,secL:{ar:'القسم 8 — القيم والمواءمة',en:'Section 8 — Values & Alignment'},type:'likert',
+ text:{ar:'أستطيع الاعتراف بحدودي ومجالات ضعفي أمام الفريق دون أن أرى ذلك إحراجًا.',en:'I can acknowledge my limits and weaknesses to the team without seeing it as embarrassing.'},
+ desc:{ar:'في آخر مرة أخطأت أو ضعفت في شيء أمام مجموعة — كيف تعاملت مع الموقف؟',en:'The last time you made a mistake or showed weakness in front of a group — how did you handle it?'},
+ sc:{suit:0.8,spec:0.5,instit:0.6}},
+
+/* SEC 9 — CONSISTENCY, RISK & GOVERNANCE (Q44-Q50) */
+{id:'Q44',sec:9,secL:{ar:'القسم 9 — مؤشرات الاتساق والحوكمة',en:'Section 9 — Consistency & Governance'},type:'likert',
+ text:{ar:'لديّ سجل واضح من المشاريع أو المبادرات التي أكملتها خلال الاثني عشر شهرًا الماضية.',en:'I have a clear record of projects or initiatives I completed in the past twelve months.'},
+ desc:{ar:'فكر في مثال واحد محدد قبل الإجابة. ما الذي أنجزته فعلًا وبلغ نهايته؟',en:'Think of one specific example before answering. What did you actually complete and see to the end?'},
+ sc:{risk:1.3,suit:0.8,commit:0.8,prod:0.7}},
+
+{id:'Q45',sec:9,secL:{ar:'القسم 9 — مؤشرات الاتساق والحوكمة',en:'Section 9 — Consistency & Governance'},type:'options',cKey:'ft2',
+ text:{ar:'كم مرة بدأت مشروعًا شخصيًا أو مبادرة توقفت قبل اكتمالها؟',en:'How many times have you started a personal project or initiative that stopped before completion?'},
+ desc:{ar:'هذا سؤال مستقل. قيّم واقعك بهدوء تام دون ربطه بأسئلة أخرى.',en:'This is a standalone question. Assess your reality with complete calm without linking to other questions.'},
+ opts:[{v:5,ar:'نادرًا جدًا أو لم يحدث.',en:'Very rarely or never.'},{v:4,ar:'مرة أو مرتين — لأسباب خارجية.',en:'Once or twice — due to external reasons.'},{v:3,ar:'عدة مرات — لديّ نمط من هذا.',en:'Several times — I have a pattern of this.'},{v:2,ar:'كثيرًا — الاستمرارية صعبة.',en:'Often — continuity is difficult.'},{v:1,ar:'هذا النمط متكرر جدًا في حياتي.',en:'This is a very recurring pattern in my life.'}],
+ sc:{risk:1.4,suit:0.8,commit:0.9}},
+
+{id:'Q46',sec:9,secL:{ar:'القسم 9 — مؤشرات الاتساق والحوكمة',en:'Section 9 — Consistency & Governance'},type:'likert',reverse:true,
+ text:{ar:'أجد صعوبة في البدء كعضو عادي في مجتمع، حتى وإن كنت متقدمًا في مجالي.',en:'I find it difficult to start as a regular member in a community, even if I am accomplished in my field.'},
+ desc:{ar:'تأمل تجاربك في الانضمام لمجموعات أو بيئات خارج مجال خبرتك. كيف شعرت في البداية؟',en:'Reflect on joining groups or environments outside your area of expertise. How did you feel at the start?'},
+ sc:{risk:1.5,img:1.0}},
+
+{id:'Q47',sec:9,secL:{ar:'القسم 9 — مؤشرات الاتساق والحوكمة',en:'Section 9 — Consistency & Governance'},type:'likert',reverse:true,
+ text:{ar:'دافعي الرئيسي للانضمام لأي مجتمع مهني هو تطوير شبكتي وإضافة خبرة لسيرتي الذاتية.',en:'My primary motivation for joining any professional community is developing my network and adding experience to my CV.'},
+ desc:{ar:'كن صادقًا تمامًا. هل هذا هو الدافع الأقوى؟ يمكنك الإجابة بصدق — لا يوجد هنا حكم على نواياك.',en:'Be fully honest. Is this your strongest driver? You can answer truthfully — no judgment on your intentions here.'},
+ sc:{risk:1.3,img:1.3,suit:0.9}},
+
+{id:'Q48',sec:9,secL:{ar:'القسم 9 — مؤشرات الاتساق والحوكمة',en:'Section 9 — Consistency & Governance'},type:'likert',iGate:true,
+ text:{ar:'عندما أفكر في القيادة، أفكر في المسؤولية والعبء أولًا — ثم في الصلاحيات والمكانة.',en:'When I think of leadership, I think of responsibility and burden first — then authority and status.'},
+ desc:{ar:'ما الذي يخطر ببالك فعلًا حين تسمع كلمة "قيادة"؟ الأول الذي يتبادر — لا التعريف المثالي.',en:'What genuinely comes to mind when you hear "leadership"? The first thing that appears — not the ideal definition.'},
+ sc:{instit:1.7,suit:0.6}},
+
+{id:'Q49',sec:9,secL:{ar:'القسم 9 — مؤشرات الاتساق والحوكمة',en:'Section 9 — Consistency & Governance'},type:'options',
+ text:{ar:'أسلوب عملك الفعلي في المشاريع المستقلة؟',en:'Your actual working style on independent projects?'},
+ desc:{ar:'ما الذي يصف تصرفك الفعلي — لا الأسلوب المثالي الذي تتمناه.',en:'What describes your actual behavior — not the ideal style you wish for.'},
+ opts:[{v:5,oS:{instit:5,prog:3,self_lead:3},ar:'أضع خطة وجدولًا وأتابع التنفيذ بانتظام.',en:'I set a plan and schedule and follow execution regularly.'},{v:4,oS:{innov:4,entrep:3,self_lead:2},ar:'أبدأ بقوة وأتكيف مع التغيير.',en:'I start strong and adapt to change.'},{v:3,oS:{spec:4,mentor:2},ar:'أركز على جودة العمق دون التزام بجداول صارمة.',en:'I focus on depth quality without strict schedule adherence.'},{v:2,oS:{comm:3,mentor:3},ar:'أعمل بشكل أفضل في التعاون مع الآخرين.',en:'I work better in collaboration with others.'},{v:1,oS:{},ar:'أجد المشاريع المستقلة تحديًا حقيقيًا للاستمرار.',en:'I find independent projects a real challenge to sustain.'}]},
+
+{id:'Q50',sec:9,secL:{ar:'القسم 9 — مؤشرات الاتساق والحوكمة',en:'Section 9 — Consistency & Governance'},type:'likert',
+ text:{ar:'أشعر أنني مستعد الآن للمساهمة بمخرجات ملموسة في مجتمع مهني منظم.',en:'I feel ready now to contribute with tangible outputs in an organized professional community.'},
+ desc:{ar:'هذا سؤال عن جاهزيتك الفعلية الآن — لا عن رغبتك أو طموحك المستقبلي.',en:'This asks about your actual readiness right now — not your wish or future ambition.'},
+ sc:{suit:1.2,prod:1.1,field:0.6}}
+];
+
+/* ════════════════════════════════════════════════════
+   APP STATE
+════════════════════════════════════════════════════ */
+const ST={lang:'ar',theme:'light',screen:'s-land',qi:0,ans:{},prof:{},res:null};
+
+/* ════════════════════════════════════════════════════
+   SCORING ENGINE v5.1
+════════════════════════════════════════════════════ */
+function compute(){
+  const ps={};const pm={};
+  PK.forEach(k=>{ps[k]=0;pm[k]=0;});
+  let suitS=0,suitM=0,riskS=0,riskM=0;
+  let fieldS=0,fieldM=0,commitS=0,commitM=0;
+  let prodS=0,prodM=0,imgS=0,imgM=0;
+  let selfcS=0,selfcM=0,slS=0,slM=0,pasS=0,pasM=0;
+
+  function ap(k,v,w=1){if(ps[k]===undefined)return;ps[k]+=v*w;pm[k]+=5*w;}
+  function as_(s,m,v,w){return[s+v*w,m+5*w];}
+
+  QS.forEach(q=>{
+    const raw=ST.ans[q.id];if(raw===undefined)return;
+    let num=0;
+    if(q.type==='likert'){
+      num=parseInt(raw);if(q.reverse)num=6-num;
+      Object.entries(q.sc||{}).forEach(([k,w])=>{
+        const wa=Math.abs(w),val=w<0?(6-num):num;
+        if(k==='suit')[suitS,suitM]=as_(suitS,suitM,val,wa);
+        else if(k==='risk')[riskS,riskM]=as_(riskS,riskM,num,wa);
+        else if(k==='field')[fieldS,fieldM]=as_(fieldS,fieldM,num,wa);
+        else if(k==='commit')[commitS,commitM]=as_(commitS,commitM,num,wa);
+        else if(k==='prod')[prodS,prodM]=as_(prodS,prodM,num,wa);
+        else if(k==='img')[imgS,imgM]=as_(imgS,imgM,num,wa);
+        else if(k==='self_lead')[slS,slM]=as_(slS,slM,num,wa);
+        else if(k==='passion')[pasS,pasM]=as_(pasS,pasM,num,wa);
+        else if(k==='selfcentric_neg')[selfcS,selfcM]=as_(selfcS,selfcM,6-num,wa);
+        else ap(k,num,wa);
+      });
+    } else if(q.type==='options'){
+      const opt=q.opts.find(o=>String(o.v)===String(raw));if(!opt)return;
+      if(opt.oS)Object.entries(opt.oS).forEach(([k,v])=>ap(k,v,1));
+      const nv=parseInt(opt.v)||3;
+      Object.entries(q.sc||{}).forEach(([k,w])=>{
+        if(k==='suit')[suitS,suitM]=as_(suitS,suitM,nv,w);
+        else if(k==='risk')[riskS,riskM]=as_(riskS,riskM,nv,w);
+        else if(k==='field')[fieldS,fieldM]=as_(fieldS,fieldM,nv,w);
+        else if(k==='commit')[commitS,commitM]=as_(commitS,commitM,nv,w);
+        else if(k==='prod')[prodS,prodM]=as_(prodS,prodM,nv,w);
+        else if(k==='img')[imgS,imgM]=as_(imgS,imgM,nv,w);
+        else if(k==='self_lead')[slS,slM]=as_(slS,slM,nv,w);
+        else ap(k,nv,w);
+      });
+    } else if(q.type==='forced'){
+      const opt=q.opts.find(o=>o.v===raw);if(!opt)return;
+      Object.entries(opt.sc||{}).forEach(([k,v])=>{
+        if(k==='suit')[suitS,suitM]=as_(suitS,suitM,v,1);
+        else if(k==='risk')[riskS,riskM]=as_(riskS,riskM,v,1);
+        else if(k==='field')[fieldS,fieldM]=as_(fieldS,fieldM,v,1);
+        else if(k==='commit')[commitS,commitM]=as_(commitS,commitM,v,1);
+        else if(k==='prod')[prodS,prodM]=as_(prodS,prodM,v,1);
+        else if(k==='img')[imgS,imgM]=as_(imgS,imgM,v,1);
+        else ap(k,v,1);
+      });
+    }
+  });
+
+  const norm=(s,m)=>m>0?(s/m)*100:50;
+  const rawPath={};PK.forEach(k=>rawPath[k]=norm(ps[k],pm[k]));
+  const suitPct=norm(suitS,suitM),riskPct=norm(riskS,riskM);
+  const fieldPct=norm(fieldS,fieldM),commitPct=norm(commitS,commitM);
+  const prodPct=norm(prodS,prodM),imgPct=norm(imgS,imgM);
+  const selfcPct=norm(selfcS,selfcM),slPct=norm(slS,slM);
+
+  // Production gate
+  const q06=parseInt(ST.ans['Q06']||3);
+  const prodGateFail=q06<=2;
+
+  // Follow-through cross-validation
+  const ft1=parseInt(ST.ans['Q16']||3),ft2=parseInt(ST.ans['Q45']||3);
+  const ftDelta=Math.abs(ft1-ft2),ftConflict=ftDelta>=3;
+
+  // Institutional gate (multi-criteria strict)
+  const igVals=['Q19','Q22','Q48'].map(id=>{
+    const v=ST.ans[id];if(!v)return 3;
+    if(id==='Q22')return v==='A'?5:2;
+    return parseInt(v);
+  });
+  const igAvg=igVals.reduce((a,b)=>a+b,0)/igVals.length;
+  const institQualified=igAvg>=3.8&&slPct>=48&&commitPct>=52;
+  if(!institQualified){rawPath['instit']*=0.52;if(igAvg<2.8)rawPath['instit']*=0.5;}
+
+  // Context modifiers
+  const tMod={'lt5':0.80,'5-10':0.92,'10-20':1.0,'gt20':1.05}[ST.prof.time]||1.0;
+  const cMod={'1':0.76,'2':0.87,'3':0.94,'4':1.0,'5':1.04}[ST.prof.clarity]||1.0;
+  PK.forEach(k=>rawPath[k]=Math.min(100,rawPath[k]*tMod*cMod));
+
+  // Spread enforcement: minimum 15pt gap between #1 and #2
+  let sorted=[...Object.entries(rawPath)].sort((a,b)=>b[1]-a[1]);
+  if(sorted.length>=2){
+    const gap=sorted[0][1]-sorted[1][1];
+    if(gap<15){
+      const add=15-gap;
+      rawPath[sorted[0][0]]=Math.min(100,rawPath[sorted[0][0]]+add*0.65);
+      sorted.slice(1).forEach(([k])=>{rawPath[k]=Math.max(0,rawPath[k]-add*0.22);});
+    }
+  }
+  sorted=[...Object.entries(rawPath)].sort((a,b)=>b[1]-a[1]);
+  const primaryPath=sorted[0][0],secondaryPath=sorted[1][0];
+
+  // Suitability calculation (internal — not shown to user)
+  let suitAdj=suitPct*cMod;
+  if(prodGateFail)suitAdj-=35;
+  if(riskPct<40)suitAdj-=15;
+  if(ftConflict)suitAdj-=12;
+  if(imgPct>70)suitAdj-=10;
+  if(selfcPct>68)suitAdj-=11;
+  if(commitPct<42)suitAdj-=12;
+  if(slPct<36)suitAdj-=8;
+  if(parseInt(ST.ans['Q46']||3)>4)suitAdj-=8;
+  suitAdj=Math.max(0,suitAdj);
+  let suitability=suitAdj>=68?'suitable':suitAdj>=46?'caution':'unsuitable';
+
+  // Readiness
+  const readBase=commitPct*0.30+prodPct*0.30+slPct*0.25+fieldPct*0.15;
+  const readAdj=readBase*cMod-(riskPct<40?9:0)-(ftConflict?7:0)-(prodGateFail?20:0);
+  let readiness=readAdj>=78?'independent':readAdj>=63?'active':readAdj>=50?'developing':readAdj>=36?'observing':'premature';
+  if(suitability==='unsuitable'&&!['premature','observing'].includes(readiness))readiness='observing';
+
+  // Confidence
+  const spread=sorted[0][1]-sorted[1][1];
+  const hasFlags=ftConflict||(imgPct>70)||(selfcPct>68)||(riskPct<38)||(slPct<34);
+  let confLabel,confPct2;
+  if(spread>=20&&!hasFlags){confLabel={ar:'عالية',en:'High'};confPct2=90;}
+  else if(spread>=13||!hasFlags){confLabel={ar:'متوسطة',en:'Medium'};confPct2=66;}
+  else{confLabel={ar:'منخفضة',en:'Low'};confPct2=38;}
+
+  // Admin codes
+  const codes=[];
+  if(slPct>=72&&igAvg>=4.2&&commitPct>=70)codes.push('LP-A');
+  else if(slPct>=56&&igAvg>=3.6)codes.push('LP-B');
+  else if(slPct<40||igAvg<3.0)codes.push('LP-C');
+  if(igAvg<2.8||!institQualified)codes.push('LP-X');
+  if(slPct>=72)codes.push('SL-A');else if(slPct>=52)codes.push('SL-B');else codes.push('SL-X');
+  if(prodPct>=70&&!prodGateFail)codes.push('PO-A');else if(prodPct>=50&&!prodGateFail)codes.push('PO-B');else codes.push('PO-X');
+  if(selfcPct<30&&imgPct<28)codes.push('CH-P');
+  if(imgPct>70)codes.push('CH-N');if(selfcPct>68)codes.push('CH-S');
+  if(fieldPct>=70&&ST.prof.fieldwork==='full')codes.push('FD-A');else if(fieldPct>=50)codes.push('FD-B');
+  if(ST.prof.fieldwork==='remote')codes.push('FD-X');if(fieldPct<38)codes.push('FD-0');
+  if(commitPct>=72&&!ftConflict)codes.push('CM-A');else if(commitPct>=52)codes.push('CM-B');else codes.push('CM-X');
+  if(!ftConflict&&!hasFlags)codes.push('CS-A');else if(ftDelta<4)codes.push('CS-W');else codes.push('CS-X');
+  if(confPct2>=82)codes.push('CF-H');else if(confPct2>=58)codes.push('CF-M');else codes.push('CF-L');
+  if(suitability==='suitable')codes.push('OV-S');else if(suitability==='caution')codes.push('OV-C');else codes.push('OV-U');
+
+  return{sorted,primaryPath,secondaryPath,suitability,readiness,
+    confLabel,confPct:confPct2,suitAdj,readAdj,riskPct,fieldPct,commitPct,
+    prodPct,imgPct,selfcPct,slPct,ftConflict,hasFlags,codes,prodGateFail,
+    institQualified,igAvg,tMod,cMod};
+}
+
+/* ════════════════════════════════════════════════════
+   TEXT GENERATION
+════════════════════════════════════════════════════ */
+function genTexts(R){
+  const{primaryPath,secondaryPath,suitability,readiness,
+    ftConflict,imgPct,selfcPct,fieldPct,slPct,prodGateFail}=R;
+  const pAR=PATHS[primaryPath].ar,pEN=PATHS[primaryPath].en;
+  const sAR=PATHS[secondaryPath].ar,sEN=PATHS[secondaryPath].en;
+
+  const suitTxt={
+    suitable:{
+      ar:`إجاباتك تُظهر توافقًا حقيقيًا مع طبيعة Saudi Operators كمجتمع قائم على الإنتاج والممارسة الفعلية. تبدو مستعدًا للانتقال من مرحلة الاهتمام إلى مرحلة المساهمة الملموسة.`,
+      en:`Your responses show genuine alignment with Saudi Operators' nature as a production and practice-oriented community. You appear ready to move from interest to tangible contribution.`},
+    caution:{
+      ar:`إجاباتك تُظهر توافقًا مبدئيًا مشروطًا مع Saudi Operators. هناك عناصر إيجابية واضحة، لكن ثمة جوانب تستوجب مراجعة صادقة قبل الانضمام. نوصي بالتواصل مع الإدارة لاستيضاح الصورة.`,
+      en:`Your responses show conditional initial alignment with Saudi Operators. There are clear positive elements, but aspects requiring honest review before joining. We recommend contacting administration for clarification.`},
+    unsuitable:{
+      ar:prodGateFail?
+        `Saudi Operators مجتمع قائم على الإنتاج الفعلي — حيث يُنجز الأعضاء مخرجات حقيقية سواء كانت ورش عمل أو مبادرات أو مشاريع. إجاباتك تُشير إلى أن القدرة على الإنتاج المستقل ليست في المستوى المطلوب حاليًا. هذا ليس حكمًا على قيمتك — بل قراءة لمرحلتك الحالية. نوصي ببناء هذه القدرة خطوة بخطوة، ثم إعادة التقييم عند الاستعداد.`:
+        `بناءً على مجموع إجاباتك، فإن مرحلتك الحالية أو نمط إجاباتك لا يُظهران التوافق الكافي مع متطلبات Saudi Operators الآن. هذا ليس حكمًا نهائيًا — بل قراءة لواقعك الحالي. يمكنك التواصل مع الإدارة أو إعادة التقييم في مرحلة لاحقة.`,
+      en:prodGateFail?
+        `Saudi Operators is a community built on actual production — where members deliver real outputs such as workshops, initiatives, or projects. Your responses indicate that independent production capacity is not at the required level currently. This is not a judgment on your worth — but a reading of your current stage. We recommend building this capacity step by step, then retaking when ready.`:
+        `Based on your overall responses, your current stage or response pattern does not show sufficient alignment with Saudi Operators' requirements now. This is not a final judgment — but a reading of your current reality. You may contact administration or retake at a later stage.`}
+  };
+
+  const pathTxt={
+    spec:{ar:`إجاباتك تكشف ميلًا عميقًا نحو التخصص والعمق المهني. تنمو بشكل أفضل حين تبني خبرة حقيقية في مجال محدد وتسعى لتكون مرجعًا فيه. ${pAR} يُتيح لك هذا داخل SO بشكل منظم. المسار البديل الأقرب: ${sAR}.`,en:`Your responses reveal a deep inclination toward specialization and professional depth. You grow best when building genuine expertise in a specific domain. The ${pEN} enables this within SO. Nearest alternative: ${sEN}.`},
+    instit:{ar:`إجاباتك تُظهر استعدادًا حقيقيًا للعمل ضمن هياكل منظمة وتحمّل المسؤولية التشغيلية والالتزام بالاستمرارية. أنت تبحث عن دور حقيقي لا مجرد حضور. ${pAR} يمنحك هذا داخل SO. المسار البديل الأقرب: ${sAR}.`,en:`Your responses show genuine readiness for organized structures, operational responsibility, and sustained commitment. You seek a real role, not mere presence. The ${pEN} gives you this within SO. Nearest alternative: ${sEN}.`},
+    comm:{ar:`إجاباتك تكشف راحة واضحة مع الحضور والتعبير والتأثير. تجد نفسك في ذروة أدائك عند عرض الأفكار والإقناع وتيسير النقاشات. ${pAR} هو المساحة الأنسب لك داخل SO. المسار البديل الأقرب: ${sAR}.`,en:`Your responses reveal clear comfort with presence, expression, and influence. You peak when presenting ideas, persuading, and facilitating discussions. The ${pEN} is your most fitting space within SO. Nearest alternative: ${sEN}.`},
+    mentor:{ar:`إجاباتك تُظهر ميلًا حقيقيًا لمرافقة الآخرين في رحلتهم ودعم نموهم. تجد معنى عميقًا في تطور الآخرين. ${pAR} يمنحك دورًا يُقدّر هذه الطبيعة داخل SO. المسار البديل الأقرب: ${sAR}.`,en:`Your responses show a genuine inclination to accompany others and support their growth. You find deep meaning in others' development. The ${pEN} values this nature within SO. Nearest alternative: ${sEN}.`},
+    innov:{ar:`إجاباتك تعكس راحة واضحة مع التحديات والتجريب وبيئات الضغط. تنشط في المواقف التي تتطلب تفكيرًا مختلفًا. ${pAR} يمنحك هذه المساحة داخل SO. المسار البديل الأقرب: ${sAR}.`,en:`Your responses reflect clear comfort with challenges, experimentation, and pressure environments. You thrive in situations requiring different thinking. The ${pEN} gives you this space within SO. Nearest alternative: ${sEN}.`},
+    prog:{ar:`إجاباتك تُظهر ميلًا واضحًا لتحويل الأفكار إلى برامج ومبادرات واضحة الهيكل. أنت في ذروة أدائك عند التصميم والتنفيذ. ${pAR} هو المساحة الأنسب لك في SO. المسار البديل الأقرب: ${sAR}.`,en:`Your responses show a clear inclination to transform ideas into clearly structured programs. You peak when designing and executing. The ${pEN} is your most fitting space in SO. Nearest alternative: ${sEN}.`},
+    entrep:{ar:`إجاباتك تعكس استقلالية وميلًا لبناء قيمة جديدة وتحمّل حالة عدم اليقين. تفضل البيئات التي تتيح البناء من الصفر. ${pAR} يمنحك مساحة لتطوير هذا داخل SO. المسار البديل الأقرب: ${sAR}.`,en:`Your responses reflect independence and an inclination to build new value and tolerate uncertainty. You prefer environments allowing you to build from scratch. The ${pEN} gives you space to develop this within SO. Nearest alternative: ${sEN}.`}
+  };
+
+  const readyTxt={
+    independent:{ar:'مستوى جاهزيتك الإنتاجية يُشير إلى قدرة على العمل المستقل وتقديم مخرجات ملموسة من اليوم الأول.',en:'Your productive readiness indicates capacity for independent work and delivering tangible outputs from day one.'},
+    active:{ar:'مستوى جاهزيتك يُشير إلى قدرة على المساهمة الفاعلة ضمن مسار محدد مع تطور تدريجي واضح.',en:'Your readiness indicates capacity for effective contribution within a defined path with clear gradual development.'},
+    developing:{ar:'أنت في طور بناء جاهزيتك الإنتاجية. الانخراط التدريجي سيُسرّع هذه المرحلة بشكل ملحوظ.',en:'You are in the process of building productive readiness. Gradual engagement will noticeably accelerate this phase.'},
+    observing:{ar:'مرحلتك الحالية أقرب للملاحظة والاستيعاب. بناء الأساس الإنتاجي أولًا هو الخطوة الأنسب.',en:'Your current stage is closer to observation and absorption. Building a productive foundation first is the most appropriate step.'},
+    premature:{ar:'مؤشرات إجاباتك تُشير إلى أن الانضمام في الوقت الراهن قد يكون سابقًا لأوانه. بناء قدرتك الإنتاجية أولًا سيُفيدك أكثر.',en:'Your response indicators suggest joining at this time may be premature. Building your productive capability first will benefit you more.'}
+  };
+
+  let fieldAR='',fieldEN='';
+  const fw=ST.prof.fieldwork;
+  if(fw==='remote'){fieldAR=`إجاباتك تُشير إلى تفضيل العمل عن بعد. SO في مرحلتها الحالية تحتاج قدرًا من التنسيق الميداني والحضور المباشر. هذا جانب يستوجب مناقشته مع الإدارة.`;fieldEN=`Your responses indicate a preference for remote work. SO in its current stage requires field coordination and direct presence. This warrants discussion with administration.`;}
+  else if(fieldPct>=68&&fw==='full'){fieldAR=`تُظهر إجاباتك قدرة جيدة على التنسيق الميداني المستقل — وهو عنصر محوري في مرحلة SO الحالية. قدرتك على تنسيق أو تقديم جلسة بمفردك تُعدّ ميزة فعلية.`;fieldEN=`Your responses show good independent field coordination capability — a pivotal element in SO's current stage. Your ability to independently coordinate or deliver a session is a genuine asset.`;}
+  else if(fieldPct>=50){fieldAR=`إجاباتك تُظهر قدرة متوسطة على العمل الميداني. يمكنك المساهمة في مهام تنسيقية مع تطوير استقلاليتك الميدانية تدريجيًا.`;fieldEN=`Your responses show moderate field capability. You can contribute to coordination tasks while gradually developing field independence.`;}
+  else{fieldAR=`القدرة التنسيقية الميدانية تبدو في مرحلة مبكرة. هذا جانب يمكن تطويره تدريجيًا مع الانخراط في المهام المناسبة.`;fieldEN=`Field coordination capability appears to be at an early stage. This can be developed gradually by engaging in appropriate tasks.`;}
+
+  let selfAR='',selfEN='';
+  if(slPct>=72){selfAR=`إجاباتك تُظهر قدرة عالية على قيادة الذات — تستطيع وضع أهداف وتنفيذها بانتظام دون حاجة لمتابعة خارجية مستمرة. هذه ميزة جوهرية في بيئة SO.`;selfEN=`Your responses show high self-leadership capability — you can set goals and execute regularly without constant external follow-up. This is a core asset in SO's environment.`;}
+  else if(slPct>=52){selfAR=`إجاباتك تُظهر قدرة متوسطة على قيادة الذات. تستطيع العمل باستقلالية في معظم الأوقات مع حاجة أحيانًا لهيكل خارجي.`;selfEN=`Your responses show moderate self-leadership. You can work independently most of the time with occasional need for external structure.`;}
+  else{selfAR=`إجاباتك تُشير إلى أن قيادة الذات تمثل تحديًا ملحوظًا حاليًا. بناء هذه القدرة هو أحد الاستثمارات الأعلى قيمةً للإنتاجية المستدامة.`;selfEN=`Your responses suggest self-leadership represents a notable current challenge. Building this capability is one of the highest-value investments for sustainable productivity.`;}
+
+  const strMap={
+    spec:{ar:['عمق معرفي واضح','هوية مهنية محددة','جدية في التعلم','التركيز والمثابرة'],en:['Clear knowledge depth','Defined professional identity','Seriousness in learning','Focus and perseverance']},
+    instit:{ar:['انضباط وتنظيم عالٍ','تحمّل المسؤولية','مهارة المتابعة','ثبات وموثوقية'],en:['High discipline','Accountability','Follow-up skills','Reliability and stability']},
+    comm:{ar:['حضور وتأثير','قدرة إقناع','مهارة التيسير','وضوح التعبير'],en:['Presence and influence','Persuasion ability','Facilitation skills','Clarity of expression']},
+    mentor:{ar:['إصغاء عميق','تعاطف بنّاء','رؤية إمكانيات الآخرين','صبر ومرافقة'],en:['Deep listening','Constructive empathy','Seeing potential','Patience and accompaniment']},
+    innov:{ar:['تفكير خارج الأطر','مرونة عالية','حماس تنافسي','استعداد للتجريب'],en:['Out-of-the-box thinking','High flexibility','Competitive enthusiasm','Willingness to experiment']},
+    prog:{ar:['رؤية منظومية','تحويل الأفكار لمخرجات','تخطيط وتنفيذ','التوجه نحو الأثر'],en:['Systemic vision','Translating ideas to outputs','Planning and execution','Impact orientation']},
+    entrep:{ar:['استقلالية وإرادة','تحمّل الغموض','توجه نحو القيمة','مبادرة ذاتية'],en:['Independence and drive','Tolerating ambiguity','Value orientation','Self-initiative']}
+  };
+  const devMap={
+    spec:{ar:['التواصل خارج التخصص','التعاون مع أدوار متنوعة','المرونة في السياقات المختلطة'],en:['Cross-specialty communication','Collaboration with diverse roles','Flexibility across contexts']},
+    instit:{ar:['الإبداع في البيئات المفتوحة','التكيف مع التغيير السريع','إدارة الغموض'],en:['Creativity in open environments','Adapting to rapid change','Managing ambiguity']},
+    comm:{ar:['الإصغاء الفاعل','العمق التخصصي','المتابعة بعد التواصل'],en:['Active listening','Specialty depth','Follow-through after communication']},
+    mentor:{ar:['الحزم في المواجهة البنّاءة','تطوير مسارك الشخصي','قياس الأثر'],en:['Assertiveness in constructive confrontation','Developing your path','Measuring impact']},
+    innov:{ar:['التوثيق والمتابعة','الاستمرارية في المشاريع الطويلة','تحويل الأفكار لنتائج'],en:['Documentation and follow-through','Continuity in long projects','Translating ideas to results']},
+    prog:{ar:['المرونة عند تغيير الخطط','الفصل بين الكمال والكفاءة','التعامل مع إخفاقات المراحل'],en:['Flexibility when plans change','Separating perfection from efficiency','Handling phase setbacks']},
+    entrep:{ar:['الانضباط في بيئة جماعية','صبر مراحل البناء البطيئة','قبول الهيكل والتوجيه'],en:['Discipline in collective environments','Patience during slow building','Accepting structure']}
+  };
+
+  let recoAR='',recoEN='';
+  if(suitability==='unsuitable'){
+    if(prodGateFail){recoAR=`للتأهل المستقبلي: ابدأ بإنجاز مشروع مصغر واحد بنفسك (ورشة عمل، تقرير، مبادرة صغيرة). وثّق هذا المشروع. كرر هذا بانتظام خلال 3 أشهر ثم أعد التقييم.`;recoEN=`For future qualification: start by completing one mini-project on your own (workshop, report, small initiative). Document it. Repeat this regularly over 3 months then retake.`;}
+    else{recoAR=`للتأهل المستقبلي: ركّز على بناء الاستمرارية الإنتاجية وقيادة الذات. التزم بمشروع واحد لمدة 60 يومًا. راجع أدائك بعدها وأعد التقييم.`;recoEN=`For future qualification: focus on building productive consistency and self-leadership. Commit to one project for 60 days. Review your performance then retake.`;}
+  } else if(suitability==='caution'){
+    recoAR=`يُنصح بالتواصل مع إدارة SO قبل الانضمام لمناقشة أنسب طريقة لبدء مسارك.`;recoEN=`It is advisable to contact SO administration before joining to discuss the best way to start your path.`;
+  } else {
+    recoAR=`استمر في بناء مسارك وتعمقه. انخراطك في SO سيكون أكثر قيمةً حين تأتي بمشاريع ومخرجات واضحة من مجالك.`;recoEN=`Continue building and deepening your path. Your SO engagement will be most valuable when you bring clear projects from your field.`;
+  }
+
+  let riskAR='',riskEN='',showRisk=false;
+  if(ftConflict){showRisk=true;riskAR='لوحظ تفاوت ملحوظ بين إجابتين يقيسان بُعدًا متشابهًا. هذا يُخفض مستوى دقة التوصية. يُنصح بمراجعة إجاباتك أو التواصل مع الإدارة.';riskEN='A notable variance was detected between two questions measuring a similar dimension. This reduces recommendation accuracy. Advisable to review answers or contact administration.';}
+  else if(imgPct>72||selfcPct>68){showRisk=true;riskAR='تُشير بعض الإجابات إلى احتمال وجود دوافع خارج الدافع الإنتاجي. هذا يستوجب المراجعة الصادقة.';riskEN='Some responses suggest motivations beyond the productive drive. This warrants honest self-review.';}
+
+  return{
+    suitAR:suitTxt[suitability].ar,suitEN:suitTxt[suitability].en,
+    pathAR:suitability!=='unsuitable'?pathTxt[primaryPath].ar:'',
+    pathEN:suitability!=='unsuitable'?pathTxt[primaryPath].en:'',
+    readyAR:READY_D[readiness].ar,readyEN:READY_D[readiness].en,
+    readyTxtAR:readyTxt[readiness].ar,readyTxtEN:readyTxt[readiness].en,
+    fieldAR,fieldEN,selfAR,selfEN,
+    strAR:strMap[primaryPath]?.ar||[],strEN:strMap[primaryPath]?.en||[],
+    devAR:devMap[primaryPath]?.ar||[],devEN:devMap[primaryPath]?.en||[],
+    recoAR,recoEN,riskAR,riskEN,showRisk,
+    confLblAR:R.confLabel.ar,confLblEN:R.confLabel.en
+  };
+}
+
+/* ════════════════════════════════════════════════════
+   CODE GENERATOR
+════════════════════════════════════════════════════ */
+function genCode(name){
+  const init=(name||'SO').trim().split(/\s+/).slice(0,2).map(w=>(w[0]||'X').toUpperCase()).join('');
+  const now=new Date();
+  const d=now.toISOString().slice(0,10).replace(/-/g,'');
+  const t=String(now.getHours()).padStart(2,'0')+String(now.getMinutes()).padStart(2,'0');
+  const tok=Math.random().toString(36).slice(2,6).toUpperCase();
+  return`SO-${init}-${d}-${t}-${tok}`;
+}
+
+/* ════════════════════════════════════════════════════
+   QUESTION RENDERER
+════════════════════════════════════════════════════ */
+function renderQ(idx){
+  const q=QS[idx],L=ST.lang==='ar',total=QS.length;
+  document.getElementById('pbar').style.width=Math.round((idx/total)*100)+'%';
+  document.getElementById('actr').textContent=`${idx+1} / ${total}`;
+  document.getElementById('asec').textContent=L?q.secL.ar:q.secL.en;
+  const cur=ST.ans[q.id];
+  const qNum=L?`سؤال ${idx+1} من ${total}`:`Question ${idx+1} of ${total}`;
+  const descHTML=q.desc?`<div class="qdesc">${L?q.desc.ar:q.desc.en}</div>`:'';
+  let optsHTML='';
+  if(q.type==='likert'){
+    const lo=[{v:5,ar:'موافق تمامًا',en:'Strongly Agree'},{v:4,ar:'موافق',en:'Agree'},{v:3,ar:'محايد',en:'Neutral'},{v:2,ar:'غير موافق',en:'Disagree'},{v:1,ar:'غير موافق إطلاقًا',en:'Strongly Disagree'}];
+    optsHTML=`<div class="opts">${lo.map(o=>`<label class="opt${cur==o.v?' sel':''}" onclick="A.pick('${q.id}',${o.v},this)"><div class="odot"></div><div class="otxt">${L?o.ar:o.en}</div></label>`).join('')}</div>`;
+  } else if(q.type==='options'){
+    optsHTML=`<div class="opts">${q.opts.map(o=>`<label class="opt${String(cur)===String(o.v)?' sel':''}" onclick="A.pick('${q.id}',${JSON.stringify(o.v)},this)"><div class="odot"></div><div class="otxt">${L?o.ar:o.en}</div></label>`).join('')}</div>`;
+  } else if(q.type==='forced'){
+    optsHTML=`<div class="opts-fc">${q.opts.map(o=>`<label class="ofc${cur===o.v?' sel':''}" onclick="A.pick('${q.id}','${o.v}',this,'fc')"><div class="ofc-l">${o.v}</div><div class="ofc-t">${L?o.ar:o.en}</div></label>`).join('')}</div>`;
+  }
+  const isLast=idx===total-1;
+  const nextLbl=isLast?(L?'إنهاء التقييم ←':'Finish →'):(L?'التالي ←':'Next →');
+  document.getElementById('qa').innerHTML=`
+    <div class="qcard">
+      <div class="qnum">${qNum}</div>
+      <div class="qtxt">${L?q.text.ar:q.text.en}</div>
+      ${descHTML}${optsHTML}
+    </div>
+    <div class="qnav">
+      <button class="btn bo bsm" onclick="A.prev()" ${idx===0?'disabled':''}>
+        ${L?'→ السابق':'← Previous'}
+      </button>
+      <button class="btn bv bsm" id="btn-next" onclick="A.next()" ${cur===undefined?'disabled':''}>
+        ${nextLbl}
+      </button>
+    </div>`;
+}
+
+/* ════════════════════════════════════════════════════
+   RESULT RENDERER
+════════════════════════════════════════════════════ */
+function renderResult(R,T,code,dateStr){
+  const{primaryPath,secondaryPath,suitability,readiness,confPct,sorted,codes}=R;
+  const sd=SUIT_D[suitability];
+  // Hero
+  const pill=document.getElementById('spill');
+  pill.className=`spill ${sd.st}`;
+  document.getElementById('sdot').className=`sdot ${sd.st}`;
+  document.getElementById('spill-txt').textContent=ST.lang==='ar'?sd.ar:sd.en;
+  if(suitability==='unsuitable'){
+    document.getElementById('path-block').style.display='none';
+    document.getElementById('npath-block').style.display='block';
+  } else {
+    document.getElementById('path-block').style.display='block';
+    document.getElementById('npath-block').style.display='none';
+    document.getElementById('rprimary').textContent=`${PATHS[primaryPath].ar} / ${PATHS[primaryPath].en}`;
+    document.getElementById('rsecondary').textContent=`${PATHS[secondaryPath].ar} / ${PATHS[secondaryPath].en}`;
+  }
+  document.getElementById('rcode').textContent=code;
+  // Fill both reports
+  ['a','e'].forEach(pfx=>{
+    const L=pfx==='a';
+    const g=id=>document.getElementById(`${pfx}-${id}`);
+    const set=(id,v)=>{const el=g(id);if(el)el.textContent=v;};
+    set('name',ST.prof.name||'—');set('code',code);
+    const c2=document.getElementById(`${pfx}-code2`);if(c2)c2.textContent=code;
+    set('date',dateStr);
+    const sb=document.getElementById(`${pfx}-suit-box`);if(sb)sb.className=`sib ${sd.st}`;
+    const su=g('suit');if(su){su.textContent=L?sd.ar:sd.en;su.className=`siv siv-${sd.st}`;}
+    set('path',suitability!=='unsuitable'?(L?PATHS[primaryPath].ar:PATHS[primaryPath].en):'—');
+    set('alt',suitability!=='unsuitable'?(L?PATHS[secondaryPath].ar:PATHS[secondaryPath].en):'—');
+    set('ready',L?READY_D[readiness].ar:READY_D[readiness].en);
+    set('conf',L?T.confLblAR:T.confLblEN);
+    const cb=document.getElementById(`${pfx}-cbar`);if(cb)cb.style.width=confPct+'%';
+    set('suit-txt',L?T.suitAR:T.suitEN);
+    const ps=document.getElementById(`${pfx}-path-sec`);
+    if(ps){if(suitability==='unsuitable')ps.style.display='none';else{ps.style.display='';set('path-txt',L?T.pathAR:T.pathEN);}}
+    const rb=document.getElementById(`${pfx}-rb`);
+    if(rb){rb.className=`rb ${READY_D[readiness].cls}`;rb.textContent=L?READY_D[readiness].ar:READY_D[readiness].en;}
+    set('ready-txt',L?T.readyTxtAR:T.readyTxtEN);
+    set('field-txt',L?T.fieldAR:T.fieldEN);
+    set('self-txt',L?T.selfAR:T.selfEN);
+    set('str-txt',(L?T.strAR:T.strEN).join(' · '));
+    set('dev-txt',(L?T.devAR:T.devEN).join(' · '));
+    // Reco
+    const rsec=document.getElementById(`${pfx}-reco-sec`);
+    if(rsec){rsec.style.display=T.recoAR?'':'none';set('reco-txt',L?T.recoAR:T.recoEN);}
+    // Tags
+    ['str','dev'].forEach(tp=>{
+      const el=document.getElementById(`${pfx}-${tp}-tags`);if(!el)return;
+      el.innerHTML='';
+      (L?(tp==='str'?T.strAR:T.devAR):(tp==='str'?T.strEN:T.devEN)).forEach(t=>{
+        const s=document.createElement('span');
+        s.className=`tag tag-${tp==='str'?'s':'d'}`;
+        s.textContent=(tp==='str'?'✓ ':'→ ')+t;
+        el.appendChild(s);
+      });
+    });
+    // Risk
+    const rsk=document.getElementById(`${pfx}-risk-sec`);
+    if(rsk){if(T.showRisk){rsk.style.display='';const rt=document.getElementById(`${pfx}-risk-txt`);if(rt)rt.textContent=L?T.riskAR:T.riskEN;}else rsk.style.display='none';}
+    // Spectrum
+    const sp=document.getElementById(`${pfx}-spec`);
+    if(sp){sp.innerHTML='';sorted.forEach(([pk,pv],i)=>{
+      const pct=Math.min(100,Math.max(0,Math.round(pv)));
+      const row=document.createElement('div');row.className='srow';
+      row.innerHTML=`<div class="slbl">${L?PATHS[pk].ar:PATHS[pk].en}</div><div class="strk"><div class="sfl${i===0?' pri':''}" style="width:${pct}%"></div></div><div class="spct">${pct}%</div>`;
+      sp.appendChild(row);
+    });}
+    // Admin codes
+    const ad=document.getElementById(`${pfx}-admin`);
+    if(ad){ad.innerHTML='';codes.forEach(c=>{const el=document.createElement('span');el.className='acode';el.textContent=c;ad.appendChild(el);});}
+  });
+}
+
+/* ════════════════════════════════════════════════════
+   DOWNLOAD
+════════════════════════════════════════════════════ */
+function buildDL(R,T,code,dateStr){
+  const sd=SUIT_D[R.suitability];
+  const name=ST.prof.name||'—';
+  const sCol=R.suitability==='suitable'?'#1A7A38':R.suitability==='caution'?'#9A6200':'#B32020';
+  const bars=R.sorted.map(([pk,pv],i)=>{
+    const pct=Math.min(100,Math.max(0,Math.round(pv)));
+    return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+      <div style="width:175px;font-size:10px;color:#4A4160;text-align:right;">${PATHS[pk].ar}</div>
+      <div style="flex:1;height:4px;background:#E8E5F0;border-radius:99px;overflow:hidden;">
+        <div style="width:${pct}%;height:100%;background:${i===0?'linear-gradient(90deg,#F45A16,#F2981A)':'linear-gradient(90deg,#480F7C,#6B1FB5)'};border-radius:99px;"></div>
+      </div>
+      <div style="width:28px;font-size:9px;color:#8B82A7;font-family:monospace;">${pct}%</div>
+    </div>`;
+  }).join('');
+  const codesHTML=R.codes.map(c=>`<span style="font-family:monospace;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:#F8F7FA;border:1px solid #E0DCF0;color:#4A4160;">${c}</span>`).join(' ');
+  const pledgeAR=`<div style="background:#F0EBF8;border:1px solid rgba(72,15,124,.15);border-radius:8px;padding:11px 14px;margin-bottom:14px;font-size:11px;color:#480F7C;">🤲 <strong>أدى صاحب هذا التقرير تعهد الصدق والأمانة أمام الله قبل البدء في التقييم.</strong></div>`;
+  const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>SO Report ${code}</title>
+<style>
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;max-width:760px;margin:0 auto;padding:28px 22px;color:#0F0A1E;line-height:1.75;font-size:12px;}
+.hdr{background:linear-gradient(135deg,#480F7C,#6B1FB5);color:#fff;padding:18px 22px;border-radius:10px;margin-bottom:18px;}
+.hdr h1{font-size:16px;margin:0 0 3px;}.hdr p{font-size:9px;opacity:.6;margin:0;}
+.code{font-family:monospace;font-size:10px;background:rgba(255,255,255,.14);padding:2px 8px;border-radius:4px;display:inline-block;margin-top:5px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.box{border-radius:7px;padding:9px 12px;}
+.boxd{background:#F8F7FA;border:1px solid #E8E5F0;}
+.il{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:#8B82A7;margin-bottom:3px;font-family:monospace;}
+.iv{font-size:12px;font-weight:700;color:#0F0A1E;}
+.sec{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid #E8E5F0;}
+.sec h2{font-size:13px;font-weight:700;color:#480F7C;margin-bottom:7px;}
+.sec p{font-size:11px;color:#4A4160;margin:0;line-height:1.8;}
+.tag{display:inline-block;padding:2px 7px;border-radius:99px;font-size:9px;font-weight:600;margin:2px;}
+.ts{background:#E8F7E8;color:#1A6A30;border:1px solid rgba(26,122,56,.2);}
+.td{background:#FEF0E8;color:#C04A10;border:1px solid rgba(244,90,22,.2);}
+.acb{background:#F8F7FA;border:1px solid #E8E5F0;border-radius:7px;padding:10px 13px;margin-top:14px;}
+.aclbl{font-size:8px;font-weight:700;font-family:monospace;letter-spacing:2px;text-transform:uppercase;color:#8B82A7;margin-bottom:6px;}
+.priv{background:#F0EBF8;border:1px solid rgba(72,15,124,.14);border-radius:7px;padding:9px 12px;font-size:10px;color:#480F7C;margin:11px 0;}
+.bi{text-align:center;font-size:8px;color:#8B82A7;padding:12px 0;border-top:2px dashed #E0DCF0;border-bottom:2px dashed #E0DCF0;margin:20px 0;letter-spacing:1px;}
+.ct{margin-top:18px;font-size:9px;color:#8B82A7;}.ct a{color:#480F7C;}
+@media print{body{padding:10px;}}
+</style></head><body>
+<div class="hdr">
+  <h1>Saudi Operators — تقرير تقييم الملاءمة والمسار</h1>
+  <p>وتره للتمكين والريادة والابتكار التنموي · WTRAH · v5.1</p>
+  <div class="code">${code}</div>
+</div>
+${pledgeAR}
+<div class="grid">
+  <div class="box boxd"><div class="il">الاسم / Name</div><div class="iv">${name}</div></div>
+  <div class="box boxd"><div class="il">رمز التقرير / Code</div><div class="iv" style="font-family:monospace;font-size:9px;">${code}</div></div>
+  <div class="box boxd"><div class="il">التاريخ / Date</div><div class="iv">${dateStr}</div></div>
+  <div class="box" style="background:${R.suitability==='suitable'?'rgba(26,122,56,.08)':R.suitability==='caution'?'rgba(154,98,0,.08)':'rgba(179,32,32,.07)'};border:1.5px solid ${R.suitability==='suitable'?'rgba(26,122,56,.28)':R.suitability==='caution'?'rgba(154,98,0,.28)':'rgba(179,32,32,.26)'};">
+    <div class="il">حالة الملاءمة / Suitability</div><div class="iv" style="color:${sCol};">${sd.ar} / ${sd.en}</div>
+  </div>
+  ${R.suitability!=='unsuitable'?`
+  <div class="box boxd"><div class="il">المسار الرئيسي</div><div class="iv" style="color:#F45A16;font-size:11px;">${PATHS[R.primaryPath].ar}</div></div>
+  <div class="box boxd"><div class="il">المسار البديل</div><div class="iv" style="font-size:11px;">${PATHS[R.secondaryPath].ar}</div></div>`:''}
+  <div class="box boxd"><div class="il">الجاهزية / Readiness</div><div class="iv" style="color:#480F7C;">${READY_D[R.readiness].ar}</div></div>
+  <div class="box boxd"><div class="il">الثقة / Confidence</div><div class="iv">${T.confLblAR} / ${T.confLblEN}</div></div>
+</div>
+<div class="sec"><h2>حكم الملاءمة / Suitability Verdict</h2><p>${T.suitAR}</p><br><p style="color:#6B5A8A;font-size:10px;">${T.suitEN}</p></div>
+${R.suitability!=='unsuitable'?`<div class="sec"><h2>المسار الموصى به / Path Recommendation</h2><p>${T.pathAR}</p><br><p style="color:#6B5A8A;font-size:10px;">${T.pathEN}</p></div>`:''}
+<div class="sec"><h2>خريطة المسارات / Path Spectrum</h2>${bars}</div>
+<div class="sec"><h2>الجاهزية الإنتاجية / Productive Readiness</h2><p><strong>${READY_D[R.readiness].ar} / ${READY_D[R.readiness].en}</strong></p><br><p>${T.readyTxtAR}</p><br><p style="color:#6B5A8A;font-size:10px;">${T.readyTxtEN}</p></div>
+<div class="sec"><h2>القدرة التنسيقية والميدانية / Field Capability</h2><p>${T.fieldAR}</p><br><p style="color:#6B5A8A;font-size:10px;">${T.fieldEN}</p></div>
+<div class="sec"><h2>قيادة الذات / Self-Leadership</h2><p>${T.selfAR}</p><br><p style="color:#6B5A8A;font-size:10px;">${T.selfEN}</p></div>
+<div class="sec"><h2>نقاط القوة / Strengths</h2>${T.strAR.map(s=>`<span class="tag ts">✓ ${s}</span>`).join('')}<br><br>${T.strEN.map(s=>`<span class="tag ts">✓ ${s}</span>`).join('')}</div>
+<div class="sec"><h2>جوانب التطوير / Development</h2>${T.devAR.map(d=>`<span class="tag td">→ ${d}</span>`).join('')}<br><br>${T.devEN.map(d=>`<span class="tag td">→ ${d}</span>`).join('')}</div>
+${T.recoAR?`<div class="sec"><h2>توصيات / Recommendations</h2><p>${T.recoAR}</p><br><p style="color:#6B5A8A;font-size:10px;">${T.recoEN}</p></div>`:''}
+${T.showRisk?`<div class="sec"><h2>ملاحظات الاتساق / Consistency Notes</h2><p style="color:#B32020;">${T.riskAR}</p><br><p style="color:#B32020;font-size:10px;">${T.riskEN}</p></div>`:''}
+<div class="priv">🔒 لم تُحفظ هذه النتيجة تلقائيًا. رمز تقريرك: <strong>${code}</strong><br>This result was not automatically stored. Your report code: <strong>${code}</strong></div>
+<div class="acb"><div class="aclbl">SO-INTERNAL · REF-CODES · v5</div><div style="display:flex;flex-wrap:wrap;gap:4px;">${codesHTML}</div></div>
+<div class="bi">v5.1 | PRIMARY: ${R.suitability!=='unsuitable'?PATHS[R.primaryPath].en.toUpperCase():'N/A'} | ${code}</div>
+<div class="ct"><strong>للتواصل الرسمي / Contact:</strong><br>
+🌐 <a href="https://bio.site/WTRAH_ELDI">bio.site/WTRAH_ELDI</a> &nbsp;|&nbsp;
+💬 <a href="https://wa.me/966569400905">+966 56 940 0905</a> &nbsp;|&nbsp;
+✉️ <a href="mailto:Info@wtrah.org.sa">Info@wtrah.org.sa</a><br><br>
+Saudi Operators · وتره للتمكين والريادة والابتكار التنموي · v5.1</div>
+</body></html>`;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a2=document.createElement('a');a2.href=url;a2.download=`SO-Report-${code}.html`;
+  document.body.appendChild(a2);a2.click();document.body.removeChild(a2);URL.revokeObjectURL(url);
+}
+
+/* ════════════════════════════════════════════════════
+   APP CONTROLLER
+════════════════════════════════════════════════════ */
+const A={
+  go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    ST.screen=id;window.scrollTo(0,0);
+  },
+  langT(){
+    ST.lang=ST.lang==='ar'?'en':'ar';
+    const L=ST.lang==='ar';
+    document.documentElement.lang=ST.lang;
+    document.documentElement.dir=L?'rtl':'ltr';
+    document.getElementById('ll').textContent=L?'EN':'ع';
+    // Toggle pledge text visibility
+    document.querySelectorAll('.pledge-text.ar,.pledge-text.en,.pledge-icon.ar,.pledge-icon.en').forEach(el=>{
+      if(el.classList.contains('ar'))el.style.display=L?'':'none';
+      else el.style.display=L?'none':'';
+    });
+    if(ST.screen==='s-assess')renderQ(ST.qi);
+  },
+  themeT(){
+    ST.theme=ST.theme==='light'?'dark':'light';
+    document.documentElement.setAttribute('data-theme',ST.theme);
+    document.getElementById('ti').textContent=ST.theme==='dark'?'☀️':'🌙';
+  },
+  start(){
+    const ids=['pn','pg','pa','ps','pr','pf','pt','pfw','pc'];
+    const keys=['name','gender','age','stage','region','field','time','fieldwork','clarity'];
+    let ok=true;
+    ids.forEach((id,i)=>{
+      const el=document.getElementById(id),v=el.value.trim();
+      if(!v){el.classList.add('err');ok=false;}
+      else{el.classList.remove('err');ST.prof[keys[i]]=v;}
+    });
+    if(!ok){alert(ST.lang==='ar'?'يرجى إكمال جميع الحقول المطلوبة.':'Please complete all required fields.');return;}
+    ST.qi=0;ST.ans={};
+    this.go('s-assess');renderQ(0);
+  },
+  pick(qid,val,el,type){
+    ST.ans[qid]=val;
+    const c=type==='fc'?el.parentElement.querySelectorAll('.ofc'):el.parentElement.querySelectorAll('.opt');
+    c.forEach(o=>o.classList.remove('sel'));el.classList.add('sel');
+    const nb=document.getElementById('btn-next');if(nb)nb.disabled=false;
+  },
+  next(){
+    const q=QS[ST.qi];if(ST.ans[q.id]===undefined)return;
+    if(ST.qi<QS.length-1){ST.qi++;renderQ(ST.qi);}else this.go('s-pre');
+  },
+  prev(){if(ST.qi>0){ST.qi--;renderQ(ST.qi);}},
+  submit(){
+    this.go('s-load'); // Loading animation ONLY shown on s-load screen
+    for(let i=0;i<5;i++){
+      setTimeout(()=>{
+        const el=document.getElementById(`l${i}`);
+        if(el){el.classList.add('vis');setTimeout(()=>el.classList.add('done'),340);}
+      },i*700);
+    }
+    setTimeout(()=>{
+      const R=compute();
+      const T=genTexts(R);
+      const code=genCode(ST.prof.name||'SO');
+      const now=new Date();
+      const dateStr=now.toLocaleDateString(ST.lang==='ar'?'ar-SA-u-nu-latn':'en-GB',{year:'numeric',month:'long',day:'numeric'});
+      ST.res={R,T,code,dateStr};
+      renderResult(R,T,code,dateStr);
+      const cta=document.getElementById('scta');if(cta)cta.classList.add('show');
+    },4100);
+  },
+  showResult(){
+    if(!ST.res)return;
+    this.go('s-result');
+    setTimeout(()=>{
+      const el=document.getElementById('rpt-ar');
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    },350);
+  },
+  download(){if(!ST.res)return;const{R,T,code,dateStr}=ST.res;buildDL(R,T,code,dateStr);},
+  retake(){
+    ST.ans={};ST.qi=0;ST.res=null;
+    for(let i=0;i<5;i++){const el=document.getElementById(`l${i}`);if(el)el.classList.remove('vis','done');}
+    const cta=document.getElementById('scta');if(cta)cta.classList.remove('show');
+    this.go('s-land');
+  }
+};
+
+// INIT — fix pledge text visibility on load
+document.documentElement.lang='ar';
+document.documentElement.dir='rtl';
+document.querySelectorAll('.pledge-text.en,.pledge-icon.en').forEach(el=>el.style.display='none');
+document.querySelectorAll('.pledge-text.ar,.pledge-icon.ar').forEach(el=>el.style.display='');
+</script>
+</body>
+</html>
